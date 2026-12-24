@@ -636,6 +636,9 @@ def create_app(private=PRIVATE, wallet=None, enabled=False, client=None, store=N
     def healthz():
         return jsonify(ok=True)
 
+    from monitor_blueprint import create_monitor_blueprint
+    app.register_blueprint(create_monitor_blueprint(store=store, wallet=wallet))
+
     @app.get("/")
     @app.get("/pay")
     def reader():
