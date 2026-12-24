@@ -1,0 +1,13 @@
+name: Keep Render Warm
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Book of Privacy health endpoint
+        run: curl -fsS --max-time 60 https://book-of-privacy-render.onrender.com/healthz
