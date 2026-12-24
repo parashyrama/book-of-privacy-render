@@ -1,0 +1,33 @@
+{
+  "page": "index.html",
+  "assets": [
+    "campaign.html",
+    "cover-bn.jpg",
+    "cover-en.jpg",
+    "book-of-evil-bn.pdf",
+    "book-of-evil-en.pdf",
+    "access.css",
+    "prices.js",
+    "checkout.js",
+    "Gallary/Candlelit Saree Conversations.png",
+    "Gallary/Cozy Library Saree Gathering.png",
+    "Gallary/Cozy South Asian Library Gathering.png",
+    "Gallary/Cozy South Asian Study Gathering.png",
+    "Gallary/Fiery Temple Ruins and Glowing Ancient Book.png",
+    "Gallary/Golden Saree Study Circle.png",
+    "Gallary/Lotus Sunrise Reading Circle Poster.png",
+    "Gallary/Moonlit Lake with Crimson Saree and Lantern.png",
+    "Gallary/Moonlit Lakeside Book Reading.png",
+    "Gallary/Underground Hideout of Rebel Readers.png",
+    "Gallary/Warm Book Club with Book of Evil.png",
+    "Gallary/Warm Literary Gathering.png",
+    "Gallary/Warm Saree Reading Circle.png",
+    "Gallary/Warm Saree Study Circle.png",
+    "Gallary/Warrior Queen at Sunset.png"
+  ],
+  "endpoint": "/api/books/privacy/chapters/8",
+  "protected": {
+    "en": "_private/chapter-8-en.html",
+    "bn": "_private/chapter-8-bn.html"
+  }
+}

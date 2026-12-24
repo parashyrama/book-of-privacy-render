@@ -1,0 +1,7 @@
+/_private/
+__pycache__/
+*.pyc
+.env*
+*.sqlite*
+*.db
+wallet.json

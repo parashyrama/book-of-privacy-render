@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Payment System</title>
+  <link rel="stylesheet" href="/payment.css">
+  <script defer src="/payment.js"></script>
+</head>
+<body>
+  <main>
+    <p class="label">Privacy Payment System</p>
+    <h1>Pay with Monero</h1>
+    <p id="summary">Create an invoice or resume a payment in this browser. Save your private access key once the transfer is confirmed.</p>
+    <div class="actions">
+      <button class="primary" id="buy">Create or resume invoice</button>
+      <button id="verify">Use a saved key</button>
+      <button id="saveAgain" hidden>Recover key</button>
+      <button id="endDemo" hidden>Sign out</button>
+    </div>
+    <p id="result" role="status"></p>
+  </main>
+  <dialog id="access" aria-labelledby="heading">
+    <button id="closeAccess" aria-label="Close">×</button>
+    <p class="label">Monero · Mainnet</p>
+    <h2 id="heading" tabindex="-1"></h2>
+    <div id="panel"></div>
+    <div id="notice" role="status"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b27">
+  <meta name="description" content="A practical handbook for protecting private communication, identity, sensitive information, and digital assets.">
+  <title>Private Communication &amp; Digital Asset Security</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202d29;
+      --muted: #68736d;
+      --paper: #f8f7f2;
+      --white: #fffefa;
+      --forest: #23443b;
+      --forest-dark: #172b27;
+      --lime: #c9df85;
+      --line: #dedfd6;
+      --coral: #ad5947;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Aptos", "Segoe UI", Arial, sans-serif;
+      --measure: 710px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 28px; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .progress-track { position: fixed; inset: 0 0 auto; z-index: 5; height: 3px; background: transparent; }
+    .progress-value { width: 0; height: 100%; background: var(--lime); }
+    .book-menu { position: relative; z-index: 4; }
+    #menu-toggle { display: grid; place-items: center; padding: 0; width: 44px; height: 44px; }
+    #menu-toggle[aria-expanded="true"] { background: var(--forest); }
+    #menu-links { position: absolute; top: calc(100% + 6px); left: 0; min-width: 9rem; background: var(--forest-dark); border: 1px solid #647a71; border-radius: 6px; box-shadow: 0 8px 20px #0003; }
+    #menu-links a { display: block; padding: 12px 16px; color: #fffefa; font: 600 15px var(--sans); text-decoration: none; }
+    #menu-links a:hover, #menu-links a:focus-visible { color: var(--lime); text-decoration: underline; }
+    .masthead {
+      flex-wrap: wrap;
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 0 6vw;
+      background: var(--forest-dark);
+      color: #f8f7f2;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+    .brand-mark { width: 26px; height: 26px; border: 1px solid var(--lime); display: grid; place-items: center; color: var(--lime); font: 15px var(--serif); }
+    .brand-name { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .top-note { color: #c7d1c8; font-size: 12px; }
+    .language-switch { display: flex; align-items: center; gap: 4px; }
+    .language-switch button { border: 1px solid #687a70; padding: 6px 9px; background: transparent; color: #dce4dc; font: 12px var(--sans); cursor: pointer; }
+    .language-switch button[aria-pressed="true"] { border-color: var(--lime); color: var(--lime); }
+    html[lang="bn"] body { font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", sans-serif; line-height: 1.9; }
+    html[lang="bn"] h1, html[lang="bn"] h2, html[lang="bn"] h3, html[lang="bn"] .subtitle { font-family: "Noto Serif Bengali", "Nirmala UI", "Vrinda", serif; line-height: 1.45; }
+    html[lang="bn"] .brand-name, html[lang="bn"] .eyebrow, html[lang="bn"] .section-kicker, html[lang="bn"] .chapter-number, html[lang="bn"] .toc-title { letter-spacing: 0; }
+    html[lang="bn"] .toc ol { border-left: 0; border-right: 1px solid var(--line); }
+    html[lang="bn"] .toc a { border-left: 0; border-right: 2px solid transparent; margin: 0 -1px 0 0; padding: 7px 15px 7px 0; }
+    html[lang="bn"] .toc a:hover, html[lang="bn"] .toc a:focus-visible { border-right-color: var(--coral); }
+    html[lang="bn"] .callout { border-left: 0; border-right: 3px solid var(--forest); }
+
+    .cover {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(58px, 9vw, 120px) 8vw 66px;
+      background: var(--forest);
+      color: #fffefa;
+    }
+    .cover::after {
+      content: "";
+      position: absolute;
+      top: -130px;
+      right: 10%;
+      width: 370px;
+      height: 500px;
+      border: 1px solid rgba(201, 223, 133, 0.35);
+      transform: rotate(28deg);
+      pointer-events: none;
+    }
+    .cover-inner { position: relative; z-index: 1; max-width: 1050px; margin: auto; }
+    .eyebrow { margin: 0 0 22px; color: var(--lime); font-size: 11px; font-weight: 700; letter-spacing: 0.17em; text-transform: uppercase; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.16; }
+    h1 { max-width: 780px; margin: 0; font-size: clamp(43px, 7vw, 78px); letter-spacing: 0; }
+    .subtitle { max-width: 590px; margin: 22px 0 0; color: #e0e8df; font: 21px/1.5 var(--serif); }
+    .cover-rule { width: 68px; height: 2px; margin: 38px 0 18px; background: var(--lime); }
+    .cover-meta { display: flex; flex-wrap: wrap; gap: 10px 28px; color: #c7d1c8; font-size: 12px; }
+
+    .layout { display: grid; grid-template-columns: 230px minmax(0, var(--measure)); justify-content: center; gap: clamp(38px, 7vw, 100px); padding: 68px 7vw 110px; }
+    .toc { position: sticky; top: 28px; align-self: start; padding-top: 7px; }
+    .toc-title { margin: 0 0 16px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; }
+    .toc ol { margin: 0; padding: 0; list-style: none; border-left: 1px solid var(--line); }
+    .toc li { margin: 0; }
+    .toc a { display: block; padding: 7px 0 7px 15px; color: #58655e; font-size: 12px; line-height: 1.45; text-decoration: none; border-left: 2px solid transparent; margin-left: -1px; }
+    .toc a:hover, .toc a:focus-visible { color: var(--forest); border-color: var(--coral); }
+    .reader { min-width: 0; }
+    .opening { margin-bottom: 55px; padding-bottom: 36px; border-bottom: 1px solid var(--line); }
+    .section-kicker { margin: 0 0 13px; color: var(--coral); font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    .reader h2 { margin: 0 0 24px; color: var(--forest-dark); font-size: 39px; }
+    .reader h3 { margin: 34px 0 12px; color: var(--forest); font-size: 24px; }
+    .reader p { margin: 0 0 18px; }
+    .reader strong { color: #263c34; }
+    .reader a { color: #315e4d; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    .reader ul, .reader ol { padding-left: 22px; margin: 0 0 22px; }
+    .reader li { padding-left: 4px; margin: 6px 0; }
+    .reader table { width: 100%; margin: 22px 0; border-collapse: collapse; background: var(--white); font-size: 13px; line-height: 1.55; }
+    .reader th, .reader td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    .reader th { background: #edf0e6; color: var(--forest-dark); font-weight: 700; }
+    .reader pre { overflow-x: auto; padding: 14px 16px; background: #eef0e9; border: 1px solid var(--line); font-size: 12px; line-height: 1.6; }
+    .chapter { margin-top: 64px; padding-top: 38px; border-top: 1px solid var(--line); }
+    .chapter-number { display: block; margin-bottom: 14px; color: var(--coral); font: 12px var(--sans); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    .chapter h2 { font-size: 36px; }
+    .callout { margin: 26px 0; padding: 18px 22px; background: #edf0e6; border-left: 3px solid var(--forest); }
+    .callout p:last-child { margin-bottom: 0; }
+    .checklist { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .checklist h3 { margin-top: 0; font: 700 11px var(--sans); letter-spacing: 0.13em; text-transform: uppercase; }
+    .routine { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; margin: 26px 0; background: var(--line); border: 1px solid var(--line); }
+    .routine section { padding: 18px; background: var(--white); }
+    .routine h3 { margin: 0 0 8px; font: 700 11px var(--sans); letter-spacing: 0.1em; text-transform: uppercase; }
+    .routine p { margin: 0; font-size: 13px; line-height: 1.65; }
+    .glossary { border-top: 1px solid var(--line); }
+    .glossary dt { margin-top: 17px; color: var(--forest); font-weight: 700; }
+    .glossary dd { margin: 2px 0 0; color: #505d56; }
+    footer { padding: 26px 7vw; background: var(--forest-dark); color: #c7d1c8; text-align: center; font-size: 11px; }
+
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: minmax(0, var(--measure)); padding: 42px 7vw 75px; }
+      .toc { position: static; padding: 16px 18px; background: #efefe8; }
+      .toc ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toc a { padding: 7px 8px; }
+      .cover::after { right: -210px; }
+    }
+    @media (max-width: 520px) {
+      .masthead { min-height: 56px; padding: 0 5vw; }
+      .top-note { display: none; }
+      .cover { padding: 58px 7vw 50px; }
+      .subtitle { font-size: 18px; }
+      .layout { padding: 32px 6vw 60px; }
+      .toc ol { grid-template-columns: 1fr; }
+      .reader h2, .chapter h2 { font-size: 31px; }
+      .reader h3 { font-size: 22px; }
+      .routine { grid-template-columns: 1fr; }
+      .reader table { font-size: 12px; }
+      .reader th, .reader td { padding: 8px; }
+    }
+    .cover { background: radial-gradient(ellipse at 25% 30%, #203f56, #09182c 73%); padding: 54px 6vw; }
+    .cover::after { display: none; }
+    .cover-inner { display: grid; grid-template-columns: 34% 1fr; gap: 7%; align-items: center; }
+    #jacket { display: block; width: 100%; height: auto; box-shadow: -6px 4px 0 #071323, 0 20px 40px #0007; }
+    .cover h1 { font-size: clamp(34px,4.3vw,62px); line-height: 1.23; }
+    .cover .eyebrow { color: #f6cf8e; }
+    #public-pdf { display: inline-block; margin-top: 24px; padding: 12px 20px; background: #ffdda1; color: #102139; border-radius: 5px; font: 600 16px/1.5 var(--sans); text-decoration: none; }
+    #public-pdf:hover { background: #fff0cc; }
+    @media (max-width: 720px) {
+      .cover-inner { grid-template-columns: 1fr; gap: 26px; text-align: center; }
+      #jacket { width: min(70vw,300px); margin: auto; }
+      .cover-meta { justify-content: center; }
+      .cover-rule { margin: 22px auto; }
+      .cover .subtitle { margin: 16px auto 0; font-size: 18px; }
+    }
+    @media print {
+      .cover-inner { display: block; }
+      #public-pdf, #jacket { display: none; }
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .progress-track, .masthead, .toc, footer { display: none; }
+      .cover { padding: 40px 0; background: #fff; color: #111; border-bottom: 2px solid #23443b; }
+      .cover::after { display: none; }
+      .cover-inner { max-width: none; }
+      .eyebrow, .cover-meta { color: #444; }
+      .subtitle { color: #333; }
+      .layout { display: block; padding: 32px 0; }
+      .reader { max-width: none; }
+      .chapter { break-before: page; }
+      a { color: inherit; }
+    }
+  </style>
+  <link rel="stylesheet" href="access.css?v=3">
+  <script defer src="prices.js"></script>
+<!--static-only-->
+  <script defer src="demo-api.js"></script>
+  <script defer src="access.js?v=3"></script>
+<!--/static-only-->
+<!--local:<script defer src="payment.js"></script><script defer src="checkout.js"></script>-->
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true"><div class="progress-value" id="progress"></div></div>
+  <header class="masthead">
+    <a class="brand" href="#top" aria-label="Back to book cover">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span class="brand-name">A Practical Handbook</span>
+    </a>
+    <span class="top-note" data-i18n="topNote">Privacy · Communication · Digital assets</span>
+    <div class="tools">
+      <nav class="book-menu" aria-label="Main">
+        <button id="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-links">
+          <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">
+            <path d="M1 5h20 M1 11h20 M1 17h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div id="menu-links" hidden><a href="campaign.html">Campaign</a></div>
+      </nav>
+      <button data-return>Already Purchased?</button>
+      <button id="theme" aria-label="Dark mode" aria-pressed="false">☾</button>
+    <div class="language-switch" role="group" aria-label="Language">
+      <button type="button" data-language="en" aria-pressed="true">English</button>
+      <button type="button" data-language="bn" aria-pressed="false" lang="bn">বাংলা</button>
+    </div>
+    </div>
+  </header>
+  <script>
+    const menuButton = document.getElementById('menu-toggle');
+    const menuLinks = document.getElementById('menu-links');
+    function setMenuOpen(open) {
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuLinks.hidden = !open;
+    }
+    menuButton.addEventListener('click', () => setMenuOpen(menuLinks.hidden));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !menuLinks.hidden) {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!menuButton.contains(event.target)) setMenuOpen(false);
+    });
+    document.addEventListener('focusin', event => {
+      if (!event.target.closest('.book-menu')) setMenuOpen(false);
+    });
+  </script>
+
+  <section class="cover" id="top" aria-labelledby="book-title">
+    <div class="cover-inner">
+      <img id="jacket" src="cover-bn.jpg" width="1024" height="1536" alt="Book of Evil — পরশুরাম">
+      <div>
+      <p class="eyebrow" data-i18n="eyebrow">A practical handbook</p>
+      <h1 id="book-title" data-i18n="title">Private Communication and Digital Asset Security</h1>
+      <p class="subtitle" data-i18n="subtitle">A Practical Handbook for Students, Professionals, and Financial Clients</p>
+      <div class="cover-rule"></div>
+      <div class="cover-meta"><span data-i18n="edition">Draft edition 1.0</span><span data-i18n="audience">Beginner-friendly guide</span></div>
+      <a id="public-pdf" href="book-of-evil-bn.pdf" download data-i18n="downloadPublic">↓ Download free chapters (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="layout">
+    <nav class="toc" aria-label="Table of contents">
+      <p class="toc-title" data-i18n="tocTitle">In this handbook</p>
+      <p class="free" data-i18n="free">Chapters 1–7 are free</p>
+      <ol>
+        <li><a href="#introduction" data-i18n="navIntro">Introduction</a></li>
+        <li><a href="#anonymity-and-secure-pseudonymity" data-i18n="identityTitle">Anonymity and Secure Pseudonymity</a></li>
+        <li><a href="#public-visibility-and-hidden-identity" data-i18n="visibilityTitle">Public Visibility and Hidden Identity</a></li>
+        <li><a href="#tor-browser" data-i18n="navTor">01 · Tor Browser</a></li>
+        <li><a href="#onion-domains" data-i18n="navOnion">02 · Onion domains</a></li>
+        <li><a href="#monero" data-i18n="navMonero">03 · Monero</a></li>
+        <li><a href="#secure-chat" data-i18n="navChat">04 · Secure communication</a></li>
+        <li><a href="#pgp" data-i18n="navPgp">05 · PGP encryption</a></li>
+        <li><a href="#basicswap" data-i18n="navBasicSwap">06 · BasicSwap on Windows</a></li>
+        <li><a href="#basicswap-use" data-i18n="navBasicSwapUse">07 · BasicSwap wallets and swaps</a></li>
+        <li><a href="#offline-nandi" data-i18n="offline0">Grab Your Password</a></li>
+        <li><a href="#nandi" data-i18n="navNandi">08 · Apocalyptic AI</a></li>
+        <li><a href="#routine" data-i18n="navRoutine">Personal security routine</a></li>
+        <li><a href="#glossary" data-i18n="navGlossary">Glossary</a></li>
+      </ol>
+    </nav>
+
+    <article class="reader">
+      <section class="opening" id="introduction">
+        <p class="section-kicker" data-i18n="introKicker">Before you begin</p>
+        <h2 data-i18n="introHeading">Introduction</h2>
+        <p data-i18n="introP1">Private communication and digital asset security are related, but they are not the same problem. Privacy concerns what information is collected and who can see it. Anonymity concerns whether an activity can be linked to a particular person. Encryption protects information from people who do not have the required keys. Financial security concerns whether assets remain under your control and reach the intended recipient.</p>
+        <p data-i18n="introP2">No browser, messaging app, or cryptocurrency guarantees complete protection. Tools can reduce specific risks, while unsafe devices, misleading websites, compromised accounts, poor backups, or mistakes can undo those protections. The right first step is to identify what you need to protect and from whom.</p>
+        <div class="callout"><p data-i18n="disclaimer">This handbook is educational material, not legal, financial, or tax advice. Laws and service availability differ by location. Follow applicable law and your organization’s policies. Never use a tool to conceal fraud, evade lawful obligations, or harm others.</p></div>
+        <h3 data-i18n="threatHeading">Start with a simple threat model</h3>
+        <p data-i18n="threatP1">Write down the information you want to protect, the people or organizations you are concerned about, and the consequences if the information is exposed. A student may want to limit advertising trackers. A professional may need to protect a source or confidential client correspondence. A financial client may need to prevent account takeover and mistaken transfers. These situations need different safeguards.</p>
+        <p data-i18n="threatP2">Then consider your device and accounts. Keep your operating system and apps updated, use a password manager, turn on multifactor authentication where available, and protect devices with a strong passcode. Tools discussed here cannot compensate for a device that someone else can unlock or monitor.</p>
+      </section>
+
+      <section class="opening" id="anonymity-and-secure-pseudonymity">
+        <h2 data-i18n="identityTitle">Anonymity and Secure Pseudonymity</h2>
+        <p data-i18n="identityWhy">Anonymity keeps others from knowing who you are. But if you offer to help someone today, how can they reach you tomorrow? Secure pseudonymity means using a consistent name that people can recognize while keeping it separate from your real identity.</p>
+        <p data-i18n="identityChat">Our community will use <a href="https://www.binance.com/register?ref=35023868" target="_blank" rel="noopener noreferrer">Binance</a> where legally available. Complete the required identity checks and choose a display name you haven’t used on personal accounts. In Binance Chat, find your Chat ID under Profile. Share it with members you want to hear from, or tap <strong>+</strong> to invite someone using their Chat ID. <strong>My Binance Chat name: GoddesKubera</strong></p>
+        <p data-i18n="identityExample">Try it yourself. You know me here as GoddesKubera. This book gives you a way to reach me without giving you my real name or phone number. If you find my profile on Binance, what can you tell about me? If you spot a clue that could link my pseudonym to my real identity, tell me privately in Binance Chat how you noticed it. Leave out personal details so we can discuss the risk without exposing anyone.</p>
+        <p data-i18n="identityTrust">Binance knows your verified identity, and some transactions may reveal your legal name. Let trust grow as people keep their promises over time. A single payment proves little.</p>
+      </section>
+
+      <section class="opening" id="public-visibility-and-hidden-identity">
+        <h2 data-i18n="visibilityTitle">Public Visibility and Hidden Identity</h2>
+        <p data-i18n="visibilityIntro">You might recognize a page by its writing before you see its name. You could follow it for years and still have no idea who runs it.</p>
+        <h3 data-i18n="visibilityTask">Who is behind the page?</h3>
+        <p data-i18n="visibilityPage">Visit <a href="https://www.facebook.com/profile.php?id=61597719991330" target="_blank" rel="noopener noreferrer"><strong>Bhumi Konna Srabonti</strong></a> on Facebook. Read the public About section and posts published by the page itself.</p>
+        <ol>
+          <li data-i18n="visibilityOwner">Has anyone publicly identified themselves as the owner? A signature on a post may tell you who wrote it. Does it also establish ownership?</li>
+          <li data-i18n="visibilityEvidence">Which statement supports your answer? Explain what it tells you and what remains uncertain.</li>
+          <li data-i18n="visibilityType">Does the owner appear anonymous, pseudonymous or openly identified? If the evidence is insufficient, say so.</li>
+        </ol>
+        <h3 data-i18n="visibilityShare">Share your findings</h3>
+        <p data-i18n="visibilityReport">Send me your conclusion privately on Binance Chat. Include a link to the public statement if you found one and explain how you assessed it. Leave out personal details and guesses. In class, we’ll compare how we weighed the evidence.</p>
+        <p data-i18n="visibilityLesson"><strong>Thousands of people can recognize your work without knowing your real name.</strong></p>
+      </section>
+
+      <section class="chapter" id="tor-browser">
+        <span class="chapter-number" data-i18n="chapter1">Chapter 01</span>
+        <h2 data-i18n="torHeading">Tor Browser: The Gateway to Private Internet Access</h2>
+        <h3 data-i18n="torSub1">What Tor can and cannot do</h3>
+        <p data-i18n="torP1">Websites and network operators can collect information such as your IP address, browser characteristics, account identity, and activity. Trackers may connect visits across sites. Tor Browser routes web traffic through several volunteer-operated relays, making it harder for a destination website to identify your network address and harder for your local network to see which sites you visit.</p>
+        <p data-i18n="torP2">Tor does not make a person invisible. Signing into a personal account can identify you to that service. Files opened in outside applications can make network connections outside Tor. A person monitoring both ends of a connection may be able to correlate traffic. Tor Browser also cannot protect information you choose to publish or a device that is already compromised.</p>
+        <h3 data-i18n="torSub2">Install and begin safely</h3>
+        <ol>
+          <li data-i18n="torInstall1">Visit the Tor Project’s official website by typing its address yourself or using a trusted bookmark. Check that the domain is exactly <code>torproject.org</code> and that the connection uses HTTPS.</li>
+          <li data-i18n="torInstall2">Download Tor Browser for your operating system from the official download page. Avoid download mirrors, advertisements, and unsolicited links.</li>
+          <li data-i18n="torInstall3">Install it using the instructions provided by the Tor Project. If the software offers a signature or checksum verification method and you know how to use it, verify the download before installation.</li>
+          <li data-i18n="torInstall4">Open Tor Browser and connect. If your network blocks Tor, use the browser’s built-in connection assistance and follow current Tor Project guidance. Do not install unknown proxy extensions or configuration files.</li>
+          <li data-i18n="torInstall5">Keep Tor Browser updated. Updates fix security issues and help the browser resist identification through unique configurations.</li>
+        </ol>
+        <p data-i18n="torInstallNote">Exact screens can change between releases. Use current official instructions rather than a third-party walkthrough for installation details.</p>
+        <h3 data-i18n="torSub3">Habits that protect privacy</h3>
+        <ul>
+          <li data-i18n="torHabit1">Use Tor Browser for the activity where you need it. Do not assume other browsers or apps automatically use Tor.</li>
+          <li data-i18n="torHabit2">Avoid signing into identifying accounts when your goal is to separate browsing from your identity.</li>
+          <li data-i18n="torHabit3">Do not install extra extensions, change advanced settings without a specific reason, or resize the browser in unusual ways. Distinctive configurations can make you easier to recognize.</li>
+          <li data-i18n="torHabit4">Treat downloaded documents cautiously. Office and PDF files may contact external services when opened. Where appropriate, view them offline or use Tor Browser’s built-in document viewer.</li>
+          <li data-i18n="torHabit5">Do not use torrents over Tor. They can expose your network address and consume relay capacity.</li>
+          <li data-i18n="torHabit6">Understand that HTTPS still matters. Tor protects the route to a site, while HTTPS protects the content of the connection between your browser and that site.</li>
+        </ul>
+        <div class="checklist"><h3 data-i18n="quickCheck">Quick check</h3><p data-i18n="torQuick">Before sensitive browsing, confirm that you opened Tor Browser from the official source, it is current, and you understand whether you will sign in. Keep your operating system updated and do not treat a Tor connection indicator as proof that every app on the device is protected.</p></div>
+      </section>
+
+      <section class="chapter" id="onion-domains">
+        <span class="chapter-number" data-i18n="chapter2">Chapter 02</span>
+        <h2 data-i18n="onionHeading">Onion Domains: Understanding Private Websites and Services</h2>
+        <h3 data-i18n="onionSub1">How onion addresses work</h3>
+        <p data-i18n="onionP1">An onion service is a website or other service reachable through the Tor network. Its address ends in <code>.onion</code>. Onion connections are carried within Tor, and the address identifies the service cryptographically. A modern onion address is long and difficult to memorize, so even a small typo can take you somewhere else or lead nowhere.</p>
+        <p data-i18n="onionP2">Onion services can support private publishing, communication, and access to services for people facing network restrictions. The <code>.onion</code> ending does not certify that a service is legitimate, safe, or lawful. Anyone can operate an onion service, including scammers.</p>
+        <h3 data-i18n="onionSub2">Find and verify addresses</h3>
+        <p data-i18n="onionP3">Obtain an onion address from the service’s official, independently trusted source. For a known organization, begin at its established website or verified account and follow its link to the onion service. Check the address carefully. Be cautious when an address comes only from a forum post, direct message, search result, or sponsored listing.</p>
+        <p data-i18n="onionP4">If the service publishes signed announcements or another verification method, use the instructions on its established official site. Do not enter passwords, recovery phrases, or payment information just to test a link. A familiar logo and professional design do not prove authenticity.</p>
+        <h3 data-i18n="onionSub3">Recognize common warning signs</h3>
+        <p data-i18n="onionP5">Stop if a site pressures you to act immediately, requests a wallet recovery phrase, asks you to install an unknown program, or demands payment in an unusual form. Be skeptical of claims that a site is “official” solely because it uses Tor. Do not reuse a password on an unfamiliar site. If you think you reached a fake service, close the tab, avoid downloading anything, and reach the organization through a known contact method.</p>
+        <div class="checklist"><h3 data-i18n="quickCheck">Quick check</h3><p data-i18n="onionQuick">Use the exact address from a trusted source, check it before entering information, and evaluate the service itself. Tor can help protect a connection; it cannot vet the person operating the destination.</p></div>
+      </section>
+
+      <section class="chapter" id="monero">
+        <span class="chapter-number" data-i18n="chapter3">Chapter 03</span>
+        <h2 data-i18n="moneroHeading">Private Cryptocurrency: Monero and Confidential Digital Transactions</h2>
+        <h3 data-i18n="moneroSub1">Privacy and public blockchains</h3>
+        <p data-i18n="moneroP1">Many blockchains publish transaction data for anyone to inspect. Addresses may not contain a person’s name, but transaction amounts, timing, and links between transactions can reveal patterns. Exchanges and other services may also collect identity and account information. A pseudonymous address is not the same as an anonymous person.</p>
+        <p data-i18n="moneroP2">Monero is designed to obscure transaction details on its blockchain using protocol-level privacy mechanisms. That design does not make every user anonymous in every situation. Network observations, device compromise, exchange records, reused personal information, and voluntary disclosures can still connect activity to a person. Wallets and services also differ in their security and reliability.</p>
+        <h3 data-i18n="moneroSub2">Protect a wallet and its recovery phrase</h3>
+        <p data-i18n="moneroP3">A wallet manages the keys that authorize spending. A recovery phrase can restore access to funds, so anyone who obtains it may be able to take the funds. Treat the phrase like the most sensitive key to a safe.</p>
+        <ol>
+          <li data-i18n="moneroWallet1">Obtain wallet software from the project’s official website or a well-established app store listing linked from that site. Verify the publisher and beware of search advertisements and lookalike names.</li>
+          <li data-i18n="moneroWallet2">Create the wallet on a device you control and keep updated. Follow the wallet’s guidance for recording its recovery phrase.</li>
+          <li data-i18n="moneroWallet3">Write the phrase on paper or another suitable offline medium and store it securely. Do not photograph it, email it, put it in cloud notes, or share it with support staff.</li>
+          <li data-i18n="moneroWallet4">Consider whether a second secure backup is appropriate. Protect backups from theft, fire, water, and unauthorized access. A backup that is too easy to find can be as risky as no backup.</li>
+          <li data-i18n="moneroWallet5">Test your recovery process with an empty or low-value wallet before relying on it. Never type a real recovery phrase into a website, chat, or unsolicited support form.</li>
+        </ol>
+        <h3 data-i18n="moneroSub3">Verify transfers and manage risk</h3>
+        <p data-i18n="moneroP4">Before sending a lawful transfer, confirm the recipient and address through a trusted channel. Malware can replace copied addresses, so compare the complete address in the wallet before approving. Check the network, amount, and fee. For a new recipient or a significant amount, consider a small test transfer and independently confirm receipt before sending more.</p>
+        <p data-i18n="moneroP5">Blockchain transfers are generally difficult or impossible to reverse. Do not send funds because someone is threatening you, promising guaranteed returns, offering urgent technical support, or claiming they need your recovery phrase. Keep records needed for your personal accounting and legal obligations. Consider volatility, custody risk, fees, and local tax rules before holding or transferring cryptocurrency.</p>
+        <div class="checklist"><h3 data-i18n="quickCheck">Quick check</h3><p data-i18n="moneroQuick">Pause before every transfer. Verify the recipient, address, amount, and network on the device you are using. Protect the recovery phrase offline, and remember that privacy features do not prevent scams or restore funds sent to the wrong address.</p></div>
+      </section>
+
+      <section class="chapter" id="secure-chat">
+        <span class="chapter-number" data-i18n="chapter4">Chapter 04</span>
+        <h2 data-i18n="chatHeading">Public Chat Platforms and Secure Private Communication</h2>
+        <h3 data-i18n="chatSub1">Public, private, and encrypted are different</h3>
+        <p data-i18n="chatP1">Public channels are intended for broad visibility. Private groups restrict membership, but their administrators or platform may still have access to information. End-to-end encryption is designed so that only the communicating endpoints can read message contents. It does not automatically hide who communicated, when, or how often. Backups, linked devices, notifications, screenshots, and recipients can expose messages.</p>
+        <p data-i18n="chatP2">Signal and SimpleX Chat are examples of tools designed for private communication. Features and defaults change, so review each app’s current documentation and settings. Install apps using links from their official websites or the relevant official app store listing. Confirm you have selected the intended contact before sharing sensitive material.</p>
+        <h3 data-i18n="chatSub2">Verify people and devices</h3>
+        <p data-i18n="chatP3">For high-risk conversations, verify the other person through a second trusted channel or use the app’s safety-number or identity-verification feature. A changed verification code can be routine after a reinstall or device change, but confirm it before continuing a sensitive conversation. Review linked devices and remove ones you no longer use. Set a strong device lock and protect notification previews if other people may see your screen.</p>
+        <h3 data-i18n="chatSub3">Communicate with care</h3>
+        <ul>
+          <li data-i18n="chatHabit1">Share only what the recipient needs. Encryption cannot prevent a recipient from forwarding, photographing, or describing a message.</li>
+          <li data-i18n="chatHabit2">Be cautious with group membership. Confirm participants and review membership when sensitive topics are discussed.</li>
+          <li data-i18n="chatHabit3">Use disappearing messages only as a way to reduce retained copies, not as a guarantee that messages cannot be preserved.</li>
+          <li data-i18n="chatHabit4">Keep apps updated and use their security settings intentionally. More restrictive settings can affect convenience or recovery, so understand the trade-off.</li>
+          <li data-i18n="chatHabit5">If an account or device may be compromised, stop sharing sensitive information, contact the other person through a trusted channel, and follow the service’s recovery guidance.</li>
+        </ul>
+        <div class="checklist"><h3 data-i18n="quickCheck">Quick check</h3><p data-i18n="chatQuick">Verify the contact, review who can see the conversation, check linked devices, and consider what would happen if the recipient saved the message. Use a secure channel, but also use sound judgment about the content you send.</p></div>
+      </section>
+
+      <section class="chapter" id="pgp">
+        <span class="chapter-number" data-i18n="chapter5">Chapter 05</span>
+        <h2 data-i18n="pgpHeading">PGP Encryption and Secure Authentication</h2>
+        <h3 data-i18n="pgpIntro">5.1 Introduction to PGP</h3>
+        <p data-i18n="pgpP1">Privacy is not simply about hiding one's identity. It also means protecting information from unauthorized access, modification, interception, and impersonation. Pretty Good Privacy (PGP) is a family of cryptographic formats and practices used to encrypt information and create digital signatures. OpenPGP is the interoperable standard implemented by tools such as GnuPG.</p>
+        <p data-i18n="pgpP2">When a message is encrypted to a recipient's public key, its contents are intended to remain unreadable to others without the matching private key. PGP can support confidential correspondence, protect sensitive files, and authenticate signed communications. It does not conceal all metadata or protect a compromised device.</p>
+        <h3 data-i18n="pgpKeys">5.2 Understanding public and private keys</h3>
+        <p data-i18n="pgpP3">Public-key cryptography uses a mathematically related key pair. The public key can be shared so others can encrypt messages for its owner and verify signatures. The private key is used to decrypt messages and create signatures, so it must remain under its owner's control. Never share it or upload it to an untrusted website. A passphrase protects a stored private key, but cannot protect it while it is used on a compromised device.</p>
+        <h3 data-i18n="pgpSoftware">5.3 Choosing and installing PGP software</h3>
+        <p data-i18n="pgpP4">Applications that manage OpenPGP include GnuPG with a suitable desktop interface, Gpg4win with Kleopatra on Windows, GPG Suite on macOS, and OpenKeychain on Android. Availability and maintenance status can change, so check official project sites for current platforms and releases.</p>
+        <p data-i18n="pgpP5">GPG4USB is an older application. Do not rely on it for sensitive modern communications unless its current maintenance and security can be independently established. Prefer actively maintained software, download it from the official project, and verify its authenticity using the project's instructions.</p>
+        <ul>
+          <li data-i18n="pgpLink1"><a href="https://gnupg.org/">GnuPG</a></li>
+          <li data-i18n="pgpLink2"><a href="https://www.gpg4win.org/">Gpg4win</a></li>
+          <li data-i18n="pgpLink3"><a href="https://gpgtools.org/">GPG Suite</a></li>
+          <li data-i18n="pgpLink4"><a href="https://www.openkeychain.org/">OpenKeychain</a></li>
+          <li data-i18n="pgpLink5"><a href="https://www.gpg4usb.org/download.html">GPG4USB downloads</a> and <a href="https://www.gpg4usb.org/docu.html">documentation</a> (older project)</li>
+        </ul>
+        <h3 data-i18n="pgpGenerate">5.4 Generating a key pair</h3>
+        <p data-i18n="pgpP6">Use the key-generation workflow in your chosen OpenPGP application. The exact screens vary, but you will typically choose an identity label, key type and size, expiration date, and passphrase. Follow current software defaults unless you understand why another setting is needed. Create keys locally on a device you control. Names, email addresses, and comments attached to a key may be visible to anyone who receives it.</p>
+        <h3 data-i18n="pgpPublic">5.5 The public key format</h3>
+        <p data-i18n="pgpP7">Public keys are often shared as ASCII-armored text. Export the complete block with the application's export or copy function. The placeholder below is not a functioning key.</p>
+        <pre><code>-----BEGIN PGP PUBLIC KEY BLOCK-----
+[Illustrative public key data]
+-----END PGP PUBLIC KEY BLOCK-----</code></pre>
+        <p data-i18n="pgpP8">A checksum or integrity field, when present, can detect accidental corruption. It does not prove that the key belongs to the person you expect.</p>
+        <h3 data-i18n="pgpPrivate">5.6 The private key format</h3>
+        <p data-i18n="pgpP9">A private-key export contains secret material. Never post it, send it in ordinary chat, or paste it into a website. Protect backups with strong encryption, store them somewhere access-controlled, and confirm they can be restored before depending on them.</p>
+        <pre><code>-----BEGIN PGP PRIVATE KEY BLOCK-----
+[Confidential placeholder; never share a real private key]
+-----END PGP PRIVATE KEY BLOCK-----</code></pre>
+        <h3 data-i18n="pgpFingerprint">5.7 Fingerprints and identity verification</h3>
+        <p data-i18n="pgpP10">A fingerprint identifies a public key. Compare the full fingerprint with the key owner using a separate trusted channel, such as an in-person check or a previously verified phone number. Do not trust a key merely because a name or email address matches. A fingerprint confirms which key you have, but you must independently confirm who controls it.</p>
+        <pre><code>A1B2 C3D4 E5F6 7890 1234 5678 90AB CDEF 1234 5678</code></pre>
+        <p data-i18n="pgpP11">This is an illustrative fingerprint only. It is not a password, private key, or authentication code.</p>
+        <h3 data-i18n="pgpEncrypt">5.8 How encrypted communication works</h3>
+        <p data-i18n="pgpP12">The sender obtains and verifies the recipient's public key, then encrypts the message for that key. The recipient uses the corresponding private key to decrypt it. The channel may still reveal sender, recipient, time, and message size. Encryption does not prove who sent a message. For that, verify a digital signature and the signing key's fingerprint.</p>
+        <pre><code>-----BEGIN PGP MESSAGE-----
+[Illustrative encrypted message data]
+-----END PGP MESSAGE-----</code></pre>
+        <h3 data-i18n="pgpDecrypt">5.9 Decrypting a message</h3>
+        <p data-i18n="pgpP13">Open the complete encrypted message in compatible OpenPGP software. The application identifies a matching private key and may request its passphrase. Read decrypted content in the application and avoid unnecessary plaintext copies. The private key does not need to be exported to decrypt a message. “No data” often means the input is empty, incomplete, or not a valid encrypted message. Never troubleshoot by pasting a private key or passphrase into a website.</p>
+        <h3 data-i18n="pgpChallenge">5.10 Challenge-response authentication</h3>
+        <p data-i18n="pgpP14">A service may encrypt a random challenge to a registered public key. Decrypting and returning the required response demonstrates access to the corresponding private key. Use this only in a documented, legitimate service workflow. Treat unexpected challenges as suspicious. Phishing pages can trick people into decrypting data or revealing responses. Verify the request by navigating to the service through a known address. PGP alone does not guarantee secure multifactor authentication.</p>
+        <h3 data-i18n="pgpSignatures">5.11 Digital signatures</h3>
+        <p data-i18n="pgpP15">A digital signature can help establish that content was signed by the holder of a particular private key and that the signed content has not changed. It does not prove the signer is honest or that the key has not been stolen. Verify the signature and fingerprint independently before relying on it.</p>
+        <h3 data-i18n="pgpPractices">5.12 Essential security practices</h3>
+        <ul>
+          <li data-i18n="pgpPractice1">Keep the private key and passphrase confidential.</li>
+          <li data-i18n="pgpPractice2">Use a long, unique passphrase and keep devices and encryption software updated.</li>
+          <li data-i18n="pgpPractice3">Make protected backups and verify that you can restore them.</li>
+          <li data-i18n="pgpPractice4">Verify fingerprints independently before trusting public keys.</li>
+          <li data-i18n="pgpPractice5">Prefer maintained software and follow its official installation guidance.</li>
+          <li data-i18n="pgpPractice6">Minimize unnecessary copies of decrypted messages.</li>
+          <li data-i18n="pgpPractice7">If a key is lost or compromised, revoke it using the documented process, notify contacts through a trusted channel, and create a replacement.</li>
+          <li data-i18n="pgpPractice8">Remember that encryption does not hide all metadata or make an untrustworthy website safe.</li>
+        </ul>
+        <h3 data-i18n="pgpConclusion">5.13 Conclusion</h3>
+        <p data-i18n="pgpP16">PGP can encrypt messages and files, support digital signatures, and show that a person controls a particular key. Its benefits depend on sound key management, verified identities, maintained software, and secure devices.</p>
+        <div class="callout"><p data-i18n="pgpMotto"><strong>Share your public key. Protect your private key. Verify identities before trusting communications.</strong></p></div>
+      </section>
+
+      <section class="chapter" id="basicswap">
+        <span class="chapter-number" data-i18n="chapter6">Chapter 06</span>
+        <h2 data-i18n="basicswapHeading">Installing BasicSwap DEX Natively on Windows</h2>
+        <h3 data-i18n="bsIntro">6.1 Introduction</h3>
+        <p data-i18n="bsP1">BasicSwap is an open-source decentralized exchange designed to support peer-to-peer cryptocurrency swaps. It uses Particl's decentralized messaging infrastructure to distribute offers and coordinate communication. Atomic swaps are intended to exchange assets without a centralized exchange taking custody, but they still involve software, network, counterparty, and market risks.</p>
+        <div class="callout"><p data-i18n="bsP2">This chapter records one native Windows 10 installation experiment. BasicSwap's developers have discouraged native Windows operation. The commands and compatibility notes are version-specific, may become stale, and should be checked against current official documentation before use. This is not a recommendation to install or trade with real funds.</p></div>
+        <h3 data-i18n="bsEnvironment">6.2 Required technologies and tested environment</h3>
+        <p data-i18n="bsP3">The experiment used Python, Git, pip, Microsoft C++ Build Tools, GnuPG, Monero software, Particl Core, and Chrome. A remote Monero node was used to avoid storing the full Monero blockchain locally.</p>
+        <ul><li data-i18n="bsEnv1">Windows 10</li><li data-i18n="bsEnv2">Python 3.14.2</li><li data-i18n="bsEnv3">Git 2.45.1</li><li data-i18n="bsEnv4">BasicSwap 0.19.5</li><li data-i18n="bsEnv5">Cmder terminal</li><li data-i18n="bsEnv6">F: drive for application and wallet storage</li></ul>
+        <p data-i18n="bsP4">Compatibility with other versions is not established. Check the official source repository and current project guidance before proceeding.</p>
+        <h3 data-i18n="bsDownload">6.3 Downloading the source</h3>
+        <p data-i18n="bsP5">The experiment cloned the repository to <code>F:\basicswap</code> using Cmder:</p>
+        <pre><code>F:
+cd \
+git clone https://github.com/basicswap/basicswap.git
+cd basicswap</code></pre>
+        <p data-i18n="bsP6">Review repository instructions and release tags. For reproducible setup, use a reviewed release rather than assuming the latest branch is compatible with these steps.</p>
+        <h3 data-i18n="bsVenv">6.4 Creating a Python environment</h3>
+        <pre><code>python -m venv .venv
+.venv\Scripts\activate.bat
+python -m pip install .</code></pre>
+        <p data-i18n="bsP7">The experiment used Python 3.14.2. Installation on one setup does not establish compatibility with every dependency or later release.</p>
+        <h3 data-i18n="bsBuild">6.5 Installing C++ Build Tools</h3>
+        <p data-i18n="bsP8">Some dependencies may compile native code. The experiment installed Microsoft Visual Studio 2022 Build Tools with the C++ workload:</p>
+        <pre><code>winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --override "--wait --passive --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended --installPath F:\VSBuildTools"
+call "F:\VSBuildTools\VC\Auxiliary\Build\vcvars64.bat"
+python -m pip install -r requirements.txt
+basicswap-prepare --help</code></pre>
+        <p data-i18n="bsP9">The help output only confirms that the preparation command can start. It does not verify wallet setup, network synchronization, or successful swaps.</p>
+        <h3 data-i18n="bsArchitecture">6.6 Architecture at a glance</h3>
+        <ul><li data-i18n="bsArch1"><strong>Browser:</strong> Displays the local graphical interface.</li><li data-i18n="bsArch2"><strong>BasicSwap:</strong> Python application and swap coordinator.</li><li data-i18n="bsArch3"><strong>Monero:</strong> Wallet and transaction functionality.</li><li data-i18n="bsArch4"><strong>Particl:</strong> Decentralized messaging and peer-to-peer communication.</li><li data-i18n="bsArch5"><strong>Remote node:</strong> Supplies Monero blockchain information in this experiment.</li><li data-i18n="bsArch6"><strong>Peer-to-peer network:</strong> Distributes offers and supports trading communication.</li></ul>
+        <h3 data-i18n="bsWallets">6.7 Preparing wallets</h3>
+        <p data-i18n="bsP10">The experiment initialized Monero and Particl while excluding Bitcoin, using a separate data directory:</p>
+        <pre><code>basicswap-prepare --datadir=F:\BasicSwapData --withcoin=monero,particl --withoutcoin=bitcoin</code></pre>
+        <p data-i18n="bsP11">The preparation utility may download cryptocurrency software, verify signatures, extract executables, and initialize wallets. Review current prompts and official documentation before approving setup actions. Never paste a recovery phrase into a website, chat, or support request. Store it offline and securely. Anyone who obtains it may access the wallet. If exposed, treat the wallet as compromised and follow the wallet project's recovery guidance before funding a replacement.</p>
+        <h3 data-i18n="bsNode">6.8 Configuring a remote Monero node</h3>
+        <p data-i18n="bsP12">A remote node avoids storing the full blockchain locally, but its operator may observe connection metadata and queried wallet data. Public nodes can be unreliable or disappear. Prefer a node you operate or otherwise trust when your threat model requires it.</p>
+        <p data-i18n="bsP13">The experiment edited <code>F:\BasicSwapData\basicswap.json</code> and used settings similar to these in the Monero configuration section:</p>
+        <pre><code>{
+  "manage_daemon": false,
+  "manage_wallet_daemon": true,
+  "rpcport": 18089,
+  "rpchost": "node3.monerodevs.org",
+  "trusted_daemon": false
+}</code></pre>
+        <p data-i18n="bsP14">This endpoint is an experiment detail, not a current recommendation. Verify it through trusted, current sources. An open port does not prove that an RPC endpoint is genuine, synchronized, or safe. Do not expose wallet RPC ports to the public internet. The experiment checked connectivity using PowerShell's <code>Test-NetConnection</code> and <code>curl.exe</code>. Avoid sending sensitive wallet information to an untrusted node.</p>
+        <h3 data-i18n="bsWindows">6.9 Windows signal compatibility note</h3>
+        <p data-i18n="bsP15">The experiment encountered <code>AttributeError: module 'signal' has no attribute 'SIGHUP'</code>. <code>SIGHUP</code> is not available in native Windows Python. A local workaround guarded signal registration:</p>
+        <pre><code>if hasattr(signal, "SIGHUP"):
+    signal.signal(signal.SIGHUP, signal_handler)</code></pre>
+        <p data-i18n="bsP16">The affected path was <code>F:\basicswap\.venv\Lib\site-packages\basicswap\bin\run.py</code>. Editing <code>site-packages</code> is a local patch, not an upstream fix. It may be overwritten on upgrade, and other Windows incompatibilities may remain. Review upstream fixes before applying this to another version.</p>
+        <h3 data-i18n="bsStart">6.10 Starting the local interface</h3>
+        <pre><code>basicswap-run --datadir=F:\BasicSwapData</code></pre>
+        <p data-i18n="bsP17">With the process running, the experiment opened the local interface. This loopback address is local to the machine. Do not change the bind address or expose the interface to a network unless you understand and have secured the consequences.</p>
+        <p data-i18n="bsP18">The interface included an order book, Smart Buy, wallet views, offer creation and management, bid requests, swap status, and settings. Labels and features may differ across releases.</p>
+        <h3 data-i18n="bsResults">6.11 Reported results and unverified items</h3>
+        <p data-i18n="bsP19">The experiment reported a native Windows launch, dependency compilation, Monero and Particl wallet initialization, remote Monero RPC connectivity, a local SIGHUP compatibility patch, and a browser-based interface. Full network synchronization was not verified.</p>
+        <p data-i18n="bsP20">These items remained unverified:</p>
+        <ul><li data-i18n="bsUnverified1">USDT-to-XMR trading support</li><li data-i18n="bsUnverified2">A successful atomic swap</li><li data-i18n="bsUnverified3">Long-term Windows stability</li><li data-i18n="bsUnverified4">Complete network synchronization</li></ul>
+        <p data-i18n="bsP21">Do not interpret an interface launch, wallet initialization, or RPC response as proof that trading is safe or functional. Do not deposit funds until software authenticity, current network status, wallet recovery, and the intended trade have been independently checked. Comply with applicable laws and regulations.</p>
+        <h3 data-i18n="bsConclusion">6.12 Conclusion</h3>
+        <p data-i18n="bsP22">This experiment documented a reported BasicSwap 0.19.5 installation on Windows 10 without Linux, WSL, or Docker. Native Windows operation was discouraged by the developers, the signal workaround was local, and real trading functionality was not verified. Treat this as a historical setup report and consult current official documentation before changing a system or wallet.</p>
+      </section>
+
+      <section class="chapter" id="basicswap-use">
+        <span class="chapter-number" data-i18n="chapter7">Chapter 07</span>
+        <h2 data-i18n="bsUseHeading">Using BasicSwap for Wallets and Atomic Swaps</h2>
+        <h3 data-i18n="bsUseIntro">7.1 Introduction</h3>
+        <p data-i18n="bsUseP1">BasicSwap DEX is designed to let users exchange supported cryptocurrencies directly through atomic swaps, without depositing assets into a centralized exchange. It runs on the user's computer and provides a local interface for wallets, offers, and peer-to-peer transactions. Users should still verify wallet security, software authenticity, trade terms, and counterparty risk. Decentralization does not guarantee anonymity or prevent loss.</p>
+        <p data-i18n="bsUseP2">This chapter records a practical Litecoin wallet experiment. Its amounts, offers, fees, and interface labels are historical observations from that experiment, not current prices or recommendations. Chapter 6 documents the Windows installation context. A complete LTC-to-XMR atomic swap was not tested.</p>
+        <h3 data-i18n="bsUseAccess">7.2 Accessing BasicSwap</h3>
+        <p data-i18n="bsUseAccessP">With BasicSwap running, open a browser at <code>http://127.0.0.1:12700</code>. This loopback address points to an application on the same computer. The interface in the experiment showed an order book, Smart Buy, wallets, offer creation and management, bid requests, active swaps, and network settings. Features can differ by release.</p>
+        <h3 data-i18n="bsUseNetwork">7.3 Understanding the communication network</h3>
+        <p data-i18n="bsUseNetworkP1">BasicSwap uses messaging networks to distribute offers and coordinate exchanges. Nostr was available as a network option in the experiment. To enable it, the experiment opened Settings, selected Networks, chose Add Nostr, applied the change, restarted BasicSwap, and checked that the network showed Active.</p>
+        <p data-i18n="bsUseNetworkP2">A received-message counter indicates network messages, not necessarily the number of available offers. Direct connections to Nostr relays may expose a user's IP address to relay operators. BasicSwap's Tor option may reduce some network-level exposure, but does not guarantee anonymity. Verify current network options and privacy behavior in the official documentation.</p>
+        <h3 data-i18n="bsUseSync">7.4 Understanding wallet synchronization</h3>
+        <table><thead><tr><th data-i18n="asset">Cryptocurrency</th><th data-i18n="walletConfig">Configuration used</th></tr></thead><tbody><tr><td>Litecoin (LTC)</td><td data-i18n="electrumWallet">Light wallet using Electrum</td></tr><tr><td>Monero (XMR)</td><td data-i18n="fullNode">Full node</td></tr><tr><td>Particl (PART)</td><td data-i18n="fullNode">Full node</td></tr></tbody></table>
+        <p data-i18n="bsUseSyncP">A light wallet relies on an external server and avoids downloading the full blockchain. This introduces server availability and privacy trade-offs. A full node downloads and verifies blockchain data, requiring more storage and synchronization time. Check that the relevant wallet is synchronized before starting a transaction. The experiment reported Monero synchronization but did not verify complete network synchronization overall.</p>
+        <h3 data-i18n="bsUseDeposit">7.5 Testing a cryptocurrency deposit</h3>
+        <p data-i18n="bsUseDepositP">Before transferring a substantial amount, a small test transaction can confirm that a receiving wallet accepts funds. In the experiment, 20 USDT was converted to Litecoin on Binance, producing approximately 0.56464687 LTC. A 0.002 LTC withdrawal, with a 0.0001 LTC fee, sent 0.0019 LTC to the local BasicSwap wallet. The incoming funds appeared as pending before confirmation and then became available.</p>
+        <ol><li data-i18n="bsDeposit1">Open the Litecoin wallet in BasicSwap and locate its deposit section.</li><li data-i18n="bsDeposit2">Copy the displayed Litecoin address.</li><li data-i18n="bsDeposit3">In the sending wallet, select Litecoin and the native LTC network.</li><li data-i18n="bsDeposit4">Verify the full destination address against the BasicSwap screen.</li><li data-i18n="bsDeposit5">Enter a small test amount and review the fee and network.</li><li data-i18n="bsDeposit6">Confirm the transfer and wait for blockchain confirmation.</li><li data-i18n="bsDeposit7">Check the receiving wallet's status before sending any additional funds.</li></ol>
+        <p data-i18n="bsUseDepositCaution">Always verify the asset and network on both sides. A small test reduces some address and network mistakes, but cannot guarantee future transfers or service crediting.</p>
+        <h3 data-i18n="bsUseWithdraw">7.6 Testing a withdrawal from BasicSwap</h3>
+        <p data-i18n="bsUseWithdrawP">Receiving funds does not prove that a wallet can send them. The experiment tested a return withdrawal to a Binance Litecoin deposit address and enabled Subtract Fee. The BasicSwap wallet showed 0.00190000 LTC before withdrawal. The recorded fee was 0.00000250 LTC, and Binance detected a 0.00189750 LTC deposit for processing.</p>
+        <p data-i18n="bsUseTxid">The outgoing transaction produced a transaction ID (TxID), which can be used to inspect a transaction on the relevant blockchain. The experiment's record says the Binance deposit was detected and processing. It does not establish that the exchange completed final crediting.</p>
+        <h3 data-i18n="bsUseFees">7.7 Understanding transaction fees</h3>
+        <table><thead><tr><th data-i18n="feeDescription">Description</th><th data-i18n="amount">Amount</th></tr></thead><tbody><tr><td data-i18n="feeInitial">Initial test amount</td><td>0.00200000 LTC</td></tr><tr><td data-i18n="feeBinance">Binance withdrawal fee</td><td>0.00010000 LTC</td></tr><tr><td data-i18n="feeReceived">Received by BasicSwap</td><td>0.00190000 LTC</td></tr><tr><td data-i18n="feeBs">BasicSwap withdrawal fee</td><td>0.00000250 LTC</td></tr><tr><td data-i18n="feeReturn">Return deposit detected by Binance</td><td>0.00189750 LTC</td></tr><tr><th data-i18n="recordedCosts">Recorded transaction fees</th><th>0.00010250 LTC</th></tr></tbody></table>
+        <p data-i18n="bsUseFeesP">Fees vary with network conditions, transaction size, and service policies. This historical comparison does not predict current costs and excludes any costs not listed in the experiment.</p>
+        <h3 data-i18n="bsUseConfirm">7.8 Understanding blockchain confirmations</h3>
+        <p data-i18n="bsUseConfirmP">A transaction is created and broadcast, may appear as pending, and can later be included in a block. Each additional block adds a confirmation. A receiving service credits a deposit according to its own confirmation and risk requirements. Litecoin blocks are produced about every 2.5 minutes on average, but actual times vary. A pending wallet entry or a TxID is not the same as final credit by a receiving service.</p>
+        <h3 data-i18n="bsUseOrder">7.9 Understanding the decentralized order book</h3>
+        <p data-i18n="bsUseOrderP">Four offers appeared during the experiment:</p>
+        <table><thead><tr><th data-i18n="youSend">You send</th><th data-i18n="youReceive">You receive</th></tr></thead><tbody><tr><td>55.6097 LTC</td><td>6 XMR</td></tr><tr><td>27.8049 LTC</td><td>3 XMR</td></tr><tr><td>13.9024 LTC</td><td>1.5 XMR</td></tr><tr><td>0.5612 XMR</td><td>5 LTC</td></tr></tbody></table>
+        <p data-i18n="bsUseLiquidity">This small sample illustrates that a decentralized order book may have limited liquidity. Offers can set minimum amounts. The third offer required at least 0.75 XMR, above the experiment's available budget. Offer listings can become stale, disappear, or have terms that no longer fit. Recheck the complete terms before accepting.</p>
+        <h3 data-i18n="bsUseOffer">7.10 Creating a custom trading offer</h3>
+        <p data-i18n="bsUseOfferP">When existing offers do not fit, BasicSwap allows a user to create an offer. In the experiment, the flow used Create Single Offer and had Trade, Terms, and Review stages. Review the currency pair, amounts, exchange rate, expiry, and all conditions before publishing. Publishing does not guarantee a counterparty will accept.</p>
+        <div class="callout"><p data-i18n="bsUseExample">Historical educational example: send LTC and receive 0.055886900818 XMR per LTC at the rate shown during the experiment. Swap and network fees were excluded. This is not a live rate, quote, or financial recommendation. Check units and fees before evaluating an offer.</p></div>
+        <h3 data-i18n="bsUseAtomic">7.11 Understanding atomic swaps</h3>
+        <p data-i18n="bsUseAtomicP">An atomic swap uses cryptographic protocols and blockchain conditions to exchange assets across supported networks without a centralized custodian. The protocol is designed so an exchange completes under agreed conditions or participants can use recovery paths after specified time locks. Swaps are not necessarily instant. Confirmations, network delays, software behavior, and time locks affect completion. Understand recovery steps before committing funds.</p>
+        <h3 data-i18n="bsUseTrouble">7.12 Common errors and troubleshooting</h3>
+        <h4 data-i18n="bsDoubleSubmit">Prevented double submit for form wallet</h4><p data-i18n="bsDoubleSubmitP">This may appear after refreshing a wallet page following a withdrawal submission. Reopen the wallet page and check transaction history before acting. Do not submit again until you know whether the first request was accepted.</p>
+        <h4 data-i18n="bsUpdating">Updating — Please wait</h4><p data-i18n="bsUpdatingP">This can mean BasicSwap is refreshing wallet information. It does not by itself prove that initial blockchain synchronization is still running.</p>
+        <h4 data-i18n="bsDate">Incorrect transaction date — January 1, 1970</h4><p data-i18n="bsDateP">An unconfirmed transaction may temporarily show this date if a valid blockchain timestamp is not available or has not been processed. Check transaction status and confirmation data before drawing conclusions.</p>
+        <h4 data-i18n="bsSsl">SSL certificate verification failure</h4><p data-i18n="bsSslP">An external price-data request may fail certificate verification. This can affect displayed prices without necessarily preventing blockchain transactions. Do not disable certificate verification as a workaround. Check application updates and certificate configuration through official support resources.</p>
+        <h3 data-i18n="bsUsePrivacy">7.13 Privacy and security considerations</h3>
+        <p data-i18n="bsUsePrivacyP">BasicSwap can reduce reliance on centralized exchanges, but it does not guarantee anonymity. Litecoin transactions are publicly visible. Centralized exchanges keep records, and external wallet servers and messaging relays may observe network metadata. Securely back up wallet keys and recovery phrases, and never share them. Follow applicable cryptocurrency laws and regulations.</p>
+        <h3 data-i18n="bsUseResults">7.14 Practical experiment results</h3>
+        <p data-i18n="bsUseResultsP">The experiment reported that the BasicSwap local server ran, Nostr messaging was active, offers were discovered, the Litecoin wallet synchronized, a Litecoin deposit was confirmed in BasicSwap, and a Litecoin withdrawal was broadcast. Binance detected the return deposit and showed it as processing. Monero synchronization was reported, while complete network synchronization was not verified.</p>
+        <p data-i18n="bsNotTested"><strong>An LTC-to-XMR atomic swap was not tested.</strong> Offer discovery and wallet transfers do not prove atomic-swap functionality. A complete swap and its recovery path remain separate tests.</p>
+        <h3 data-i18n="bsUseConclusion">7.15 Conclusion</h3>
+        <p data-i18n="bsUseConclusionP">The experiment demonstrated that the local BasicSwap wallet received, held, and sent Litecoin, and that an activated messaging network discovered offers. The return deposit had only been detected and was still processing in the recorded result. A complete Litecoin-to-Monero atomic swap, including its transaction lifecycle, costs, confirmation requirements, and recovery mechanisms, remains unverified.</p>
+      </section>
+
+      <section class="chapter" id="offline-nandi">
+        <h2 data-i18n="offline0">Grab Your Password</h2>
+        <p data-i18n="offline1">Only after you’ve paid, contact me on Telegram to request the password for the next chapter.</p>
+      </section>
+
+      <details class="callout" id="telegram-help">
+        <summary style="cursor:pointer" data-i18n="helpTitle">Book of Evil · Telegram help</summary>
+        <p data-i18n="helpInfo">Only contact the author privately on Telegram after you’ve paid. Once payment is verified, request the Nandi password. It is separate from your Book Key.</p>
+        <p data-i18n="helpPaid">Already paid? Don’t pay again. Reopen the invoice in the same browser when service returns, or restore access with your Book Key if issued. A wallet receipt alone cannot identify the reader. Keep your key private.</p>
+        <p id="telegram-pending" data-i18n="helpPending">Planned channel · Private messaging isn’t set up yet.</p>
+        <p id="telegram-action" hidden><a rel="noreferrer" target="_blank" data-i18n="helpLink">Message the author privately</a></p>
+      </details>
+
+      <section class="chapter" id="nandi">
+        <span class="chapter-number" data-i18n="chapter8">Chapter 08</span>
+        <h2 data-i18n="nandiHeading">Apocalyptic AI</h2>
+        <p data-i18n="preview">What happens to your research when the network goes dark? Meet Nandi, a vision for personal AI that keeps knowledge within reach, even offline.</p>
+        <div id="gate">
+          <div class="seal" aria-hidden="true"><i class="lock"></i></div>
+          <div>
+            <h3 data-i18n="editionFull">Complete edition</h3>
+            <div class="quote"></div>
+            <p id="offer"></p>
+            <div class="actions">
+              <button class="primary" id="buy">Unlock Complete Book</button>
+              <button data-return>Already Purchased?</button>
+            </div>
+          </div>
+        </div>
+        <div id="sample" hidden>
+<!--static-only-->
+          <p id="demoText"></p>
+<!--/static-only-->
+<!--local:<div id="content"></div>-->
+          <button id="saveAgain">View demo key</button>
+          <button id="endDemo">End demo session</button>
+        </div>
+      </section>
+
+      <section class="chapter" id="routine">
+        <span class="chapter-number" data-i18n="reference">Reference</span>
+        <h2 data-i18n="routineHeading">A Personal Security Routine</h2>
+        <div class="routine">
+          <section><h3 data-i18n="before">Before</h3><p data-i18n="routineBefore">Update your device and apps. Confirm the recipient or website through a trusted source. Decide what information is necessary and what could happen if it were exposed.</p></section>
+          <section><h3 data-i18n="during">During</h3><p data-i18n="routineDuring">Slow down around urgent requests. Check URLs and addresses. Do not disclose passwords, one-time codes, or recovery phrases. Use a separate verification channel for unusual requests involving money or confidential information.</p></section>
+          <section><h3 data-i18n="after">After</h3><p data-i18n="routineAfter">Sign out of shared devices, remove old linked devices, and store records or backups securely. If you suspect a compromise, use a trusted device to change affected passwords, revoke active sessions, contact the relevant service through official channels, and document what happened.</p></section>
+        </div>
+      </section>
+
+      <section class="chapter" id="glossary">
+        <span class="chapter-number" data-i18n="reference">Reference</span>
+        <h2 data-i18n="glossaryHeading">Glossary</h2>
+        <dl class="glossary">
+          <dt data-i18n="termAnonymity">Anonymity</dt><dd data-i18n="defAnonymity">Difficulty linking an activity to a particular person.</dd>
+          <dt data-i18n="termEncryption">End-to-end encryption</dt><dd data-i18n="defEncryption">Protection intended to keep message contents readable only by the communicating endpoints.</dd>
+          <dt data-i18n="termMetadata">Metadata</dt><dd data-i18n="defMetadata">Information about a communication, such as participants, timing, duration, or device details.</dd>
+          <dt data-i18n="termOnion">Onion service</dt><dd data-i18n="defOnion">A service reachable through Tor using a <code>.onion</code> address.</dd>
+          <dt data-i18n="termRecovery">Recovery phrase</dt><dd data-i18n="defRecovery">A sequence of words that can restore access to a cryptocurrency wallet.</dd>
+          <dt data-i18n="termThreat">Threat model</dt><dd data-i18n="defThreat">A practical description of what you want to protect, from whom, and why.</dd>
+          <dt data-i18n="termTor">Tor</dt><dd data-i18n="defTor">A network that routes traffic through multiple relays to make tracking a connection more difficult.</dd>
+        </dl>
+      </section>
+    </article>
+  </main>
+  <footer data-i18n="footer">Private Communication and Digital Asset Security · Draft edition 1.0</footer>
+<!--static-only-->
+  <dialog id="receiving" class="receiving" aria-labelledby="qrTitle">
+    <button id="closeQr" aria-label="Close">×</button>
+    <h2 id="qrTitle" data-i18n="showXmr">Monero address &amp; QR</h2>
+    <div class="quote"></div>
+    <p data-i18n="xmrWarning">This address receives real XMR. Automatic unlocking is unavailable. Please wait before paying for Chapter 8.</p>
+    <img src="book-xmr.png" width="294" height="294" alt="Monero QR">
+    <label for="bookAddress" data-i18n="xmrLabel">Book of Privacy · Monero mainnet</label>
+    <textarea id="bookAddress" readonly rows="6" spellcheck="false" dir="ltr">8B2qjWAanoGXoLjF8RQ1k57iEAEt1Je9qN5gnxT13AUL4ojqNY5dSzvTnbzzZWJWQCczGrU6PTHGofEpeXYDBsBs8LYDW2Z</textarea>
+    <button id="copyBook" data-i18n="copyBook">Copy XMR address</button>
+    <span id="copyFeedback" role="status"></span>
+    <button id="startDemo">Try unlock simulation</button>
+  </dialog>
+<!--/static-only-->
+  <dialog id="access" aria-labelledby="heading" lang="en">
+    <button id="closeAccess" aria-label="Close">×</button>
+<!--static-only-->
+    <div class="demo">Simulation only · Never send funds</div>
+<!--/static-only-->
+<!--local:<div class="demo">Book of Privacy · Monero</div>-->
+    <h2 id="heading" tabindex="-1"></h2>
+    <div id="panel"></div>
+    <div id="notice" role="status"></div>
+  </dialog>
+  <script>
+    const progress = document.getElementById("progress");
+    const telegramPrivateUrl = "";
+    if (/^https:\/\/t\.me\/(?:m\/|contact\/)?[\w-]+$/.test(telegramPrivateUrl)) {
+      const action = document.getElementById("telegram-action");
+      action.querySelector("a").href = telegramPrivateUrl;
+      action.hidden = false;
+      document.getElementById("telegram-pending").hidden = true;
+    }
+
+    const englishText = new Map();
+    const bengaliText = {
+      topNote: "গোপনীয়তা · যোগাযোগ · ডিজিটাল সম্পদ",
+      eyebrow: "ব্যবহারিক নির্দেশিকা",
+      title: "ব্যক্তিগত যোগাযোগ ও ডিজিটাল সম্পদের নিরাপত্তা",
+      subtitle: "শিক্ষার্থী, পেশাজীবী ও আর্থিক গ্রাহকদের জন্য ব্যবহারিক নির্দেশিকা",
+      edition: "খসড়া সংস্করণ ১.০",
+      audience: "নতুনদের জন্য সহজ নির্দেশিকা",
+      tocTitle: "এই নির্দেশিকায়",
+      downloadPublic: "↓ বিনামূল্যের অধ্যায়গুলো ডাউনলোড করুন (PDF)",
+      visibilityTitle: "জনসমক্ষে থেকেও পরিচয় গোপন রাখা",
+      visibilityIntro: "পেজের নাম দেখার আগেই হয়তো লেখার ধরন দেখে সেটি চিনে ফেলেন। বছরের পর বছর পেজটি অনুসরণ করেও আপনি হয়তো জানেন না কে এটি চালান।",
+      visibilityTask: "পেজটি কে চালান?",
+      visibilityPage: 'ফেসবুকে <a href="https://www.facebook.com/profile.php?id=61597719991330" target="_blank" rel="noopener noreferrer"><strong>Bhumi Konna Srabonti</strong></a> পেজে যান। পেজের পরিচিতি (About) অংশ এবং পেজ থেকে প্রকাশিত সবার জন্য উন্মুক্ত পোস্টগুলো পড়ুন।',
+      visibilityOwner: "কেউ কি প্রকাশ্যে নিজেকে পেজের মালিক বলে পরিচয় দিয়েছেন? পোস্টের নিচে লেখকের নাম থাকলে কি তা থেকে পেজের মালিকও কে, তা জানা যায়?",
+      visibilityEvidence: "কোন বক্তব্যের ভিত্তিতে আপনি এই সিদ্ধান্তে এলেন? তা থেকে কী জানা যায় আর কী অনিশ্চিত থেকে যায়, বুঝিয়ে বলুন।",
+      visibilityType: "মালিক কি পরিচয় গোপন রেখেছেন, ছদ্মনাম ব্যবহার করছেন, নাকি নিজের পরিচয় প্রকাশ করেছেন? সিদ্ধান্ত নেওয়ার মতো যথেষ্ট তথ্য না পেলে সেটিও লিখুন।",
+      visibilityShare: "আপনার পর্যবেক্ষণ জানান",
+      visibilityReport: "Binance Chat-এ ব্যক্তিগতভাবে আমাকে আপনার সিদ্ধান্ত জানান। প্রকাশ্য কোনো বক্তব্য পেলে তার লিংক দিন এবং সেটি কীভাবে যাচাই করেছেন তা লিখুন। ব্যক্তিগত তথ্য বা অনুমান পাঠাবেন না। ক্লাসে আমরা আলোচনা করব কে কোন প্রমাণকে কতটা গুরুত্ব দিয়েছি।",
+      visibilityLesson: "<strong>আপনার আসল নাম না জেনেও হাজার হাজার মানুষ আপনার কাজ চিনতে পারেন।</strong>",
+      identityTitle: 'পরিচয় গোপন রাখা ও ছদ্মনামের নিরাপদ ব্যবহার',
+      identityWhy: 'পরিচয় গোপন রাখলে অন্যরা জানেন না আপনি কে। কিন্তু আজ কাউকে সাহায্য করতে চাইলে কাল তিনি আপনার সঙ্গে যোগাযোগ করবেন কীভাবে? নিরাপদে ছদ্মনাম ব্যবহারের অর্থ হলো নিজের আসল পরিচয় আলাদা রেখে এমন একটি নাম নিয়মিত ব্যবহার করা, যা দেখে অন্যরা আপনাকে চিনতে পারেন।',
+      identityChat: 'যেখানে আইনত অনুমোদিত, সেখানে আমাদের কমিউনিটি <a href="https://www.binance.com/register?ref=35023868" target="_blank" rel="noopener noreferrer">Binance</a> ব্যবহার করবে। প্রয়োজনীয় পরিচয় যাচাই শেষ করে এমন একটি নাম বেছে নিন যা ব্যক্তিগত অ্যাকাউন্টে ব্যবহার করেননি। Binance Chat-এর Profile থেকে আপনার Chat ID খুঁজে নিন। যাঁদের সঙ্গে যোগাযোগ রাখতে চান তাঁদের এই আইডি দিন। কাউকে আমন্ত্রণ জানাতে <strong>+</strong> চাপুন এবং তাঁর Chat ID ব্যবহার করুন। <strong>Binance Chat-এ আমার নাম: GoddesKubera</strong>',
+      identityExample: 'নিজেই পরীক্ষা করে দেখুন। এখানে আপনি আমাকে GoddesKubera নামে চেনেন। আমার আসল নাম বা ফোন নম্বর না জেনেও এই বইয়ের মাধ্যমে আমার সঙ্গে যোগাযোগ করতে পারেন। Binance-এ আমার প্রোফাইল খুঁজে পেলে দেখুন, সেখান থেকে আমার সম্পর্কে কী জানতে পারেন। এমন কোনো সূত্র চোখে পড়লে যা থেকে আমার আসল পরিচয় বোঝা যেতে পারে, সেটা কীভাবে খেয়াল করলেন তা Binance Chat-এ আমাকে ব্যক্তিগতভাবে জানান। ব্যক্তিগত তথ্য বাদ দিয়ে শুধু সূত্রটির কথা বলুন। তাহলে কারও পরিচয় প্রকাশ না করেই আমরা ঝুঁকি নিয়ে আলোচনা করতে পারব।',
+      identityTrust: 'Binance আপনার যাচাইকৃত পরিচয় জানে। কিছু লেনদেনে আপনার আসল নাম প্রকাশ পেতে পারে। সময়ের সঙ্গে মানুষ কতটা কথা রাখেন, তা দেখে আস্থা গড়ে তুলুন। একবার সফল লেনদেন হলেই কাউকে বিশ্বাস করা যায় না।',
+      navIntro: "ভূমিকা",
+      navTor: "০১ · টর ব্রাউজার",
+      navOnion: "০২ · অনিয়ন ডোমেইন",
+      navMonero: "০৩ · মনিরো",
+      navChat: "০৪ · নিরাপদ যোগাযোগ",
+      navPgp: "০৫ · পিজিপি এনক্রিপশন",
+      navBasicSwap: "০৬ · উইন্ডোজে বেসিকসোয়াপ",
+      navBasicSwapUse: "০৭ · বেসিকসোয়াপ ওয়ালেট ও সোয়াপ",
+      navRoutine: "ব্যক্তিগত নিরাপত্তার অভ্যাস",
+      navGlossary: "শব্দকোষ",
+      introKicker: "শুরু করার আগে",
+      introHeading: "ভূমিকা",
+      introP1: "ব্যক্তিগত যোগাযোগ ও ডিজিটাল সম্পদের নিরাপত্তা পরস্পর সম্পর্কিত, তবে এগুলো একই সমস্যা নয়। গোপনীয়তা হলো কোন তথ্য সংগ্রহ করা হচ্ছে এবং কে তা দেখতে পারে। পরিচয়-গোপনতা হলো কোনো কাজকে নির্দিষ্ট ব্যক্তির সঙ্গে যুক্ত করা কতটা কঠিন। এনক্রিপশন এমন ব্যক্তিদের কাছ থেকে তথ্য রক্ষা করে যাদের কাছে প্রয়োজনীয় চাবি নেই। আর্থিক নিরাপত্তা নিশ্চিত করে সম্পদ আপনার নিয়ন্ত্রণে আছে এবং নির্দিষ্ট প্রাপকের কাছে পৌঁছাচ্ছে।",
+      introP2: "কোনো ব্রাউজার, বার্তা আদান-প্রদানের অ্যাপ বা ক্রিপ্টোকারেন্সি সম্পূর্ণ সুরক্ষার নিশ্চয়তা দেয় না। উপযুক্ত সরঞ্জাম নির্দিষ্ট ঝুঁকি কমাতে পারে, কিন্তু অনিরাপদ ডিভাইস, বিভ্রান্তিকর ওয়েবসাইট, হ্যাক হওয়া অ্যাকাউন্ট, দুর্বল ব্যাকআপ বা অসতর্কতা সেই সুরক্ষা নষ্ট করতে পারে। প্রথমে ঠিক করুন কোন বিষয়টি এবং কার কাছ থেকে সুরক্ষিত রাখতে চান।",
+      disclaimer: "এই বইটি শিক্ষামূলক, আইনি, আর্থিক বা কর-সংক্রান্ত পরামর্শ নয়। আইন ও সেবার প্রাপ্যতা স্থানভেদে আলাদা। প্রযোজ্য আইন ও প্রতিষ্ঠানের নীতি মেনে চলুন। প্রতারণা লুকানো, আইনি দায় এড়ানো বা অন্যের ক্ষতি করার জন্য কোনো সরঞ্জাম ব্যবহার করবেন না।",
+      threatHeading: "সহজভাবে ঝুঁকি নির্ধারণ করুন",
+      threatP1: "কোন তথ্য সুরক্ষিত রাখতে চান, কাদের বিষয়ে উদ্বিগ্ন, এবং তথ্য ফাঁস হলে কী ক্ষতি হতে পারে তা লিখে রাখুন। একজন শিক্ষার্থী বিজ্ঞাপনী ট্র্যাকার কমাতে চাইতে পারেন। একজন পেশাজীবীর উৎস বা ক্লায়েন্টের গোপনীয় চিঠিপত্র সুরক্ষিত রাখা দরকার হতে পারে। একজন আর্থিক গ্রাহকের অ্যাকাউন্ট দখল ও ভুল লেনদেন ঠেকানো জরুরি হতে পারে। পরিস্থিতিভেদে সুরক্ষার পদ্ধতিও আলাদা।",
+      threatP2: "এরপর নিজের ডিভাইস ও অ্যাকাউন্ট বিবেচনা করুন। অপারেটিং সিস্টেম ও অ্যাপ হালনাগাদ রাখুন, পাসওয়ার্ড ম্যানেজার ব্যবহার করুন, যেখানে সম্ভব বহু-ধাপ যাচাইকরণ চালু করুন এবং শক্তিশালী পাসকোড দিয়ে ডিভাইস সুরক্ষিত রাখুন। অন্য কেউ যে ডিভাইস খুলতে বা নজরদারি করতে পারে, এই বইয়ের সরঞ্জাম তা ঠেকাতে পারবে না।",
+      torHeading: "টর ব্রাউজার: ব্যক্তিগত ইন্টারনেট ব্যবহারের পথ",
+      onionHeading: "অনিয়ন ডোমেইন: ব্যক্তিগত ওয়েবসাইট ও সেবা বোঝা",
+      moneroHeading: "ব্যক্তিগত ক্রিপ্টোকারেন্সি: মনিরো ও গোপনীয় ডিজিটাল লেনদেন",
+      chatHeading: "পাবলিক চ্যাট ও নিরাপদ ব্যক্তিগত যোগাযোগ",
+      pgpHeading: "পিজিপি এনক্রিপশন ও নিরাপদ পরিচয় যাচাই",
+      basicswapHeading: "উইন্ডোজে নেটিভভাবে বেসিকসোয়াপ ডেক্স ইনস্টল",
+      offline0: "আপনার পাসওয়ার্ড নিন",
+      offline1: "কেবল পেমেন্ট করার পরই পরবর্তী অধ্যায়ের পাসওয়ার্ড চাইতে টেলিগ্রামে আমার সঙ্গে যোগাযোগ করুন।",
+      helpTitle: "Book of Evil · টেলিগ্রামে সহায়তা",
+      helpInfo: "কেবল পেমেন্ট করার পরই টেলিগ্রামে লেখককে ব্যক্তিগত বার্তা দিন। পেমেন্ট যাচাই হলে নন্দীর পাসওয়ার্ড চান। এটি আপনার বুক কী থেকে আলাদা।",
+      helpPaid: "পেমেন্ট করে থাকলে আবার টাকা দেবেন না। সেবা চালু হলে একই ব্রাউজারে আগের ইনভয়েস খুলুন অথবা বুক কী পেয়ে থাকলে সেটি দিয়ে প্রবেশাধিকার ফিরিয়ে নিন। শুধু ওয়ালেটের রসিদ দেখে পাঠককে শনাক্ত করা যায় না। বুক কী গোপন রাখুন।",
+      helpPending: "চ্যানেলটি পরিকল্পনাধীন। ব্যক্তিগত বার্তা পাঠানোর ব্যবস্থা এখনো চালু হয়নি।",
+      helpLink: "লেখককে ব্যক্তিগত বার্তা দিন",
+      navNandi: "০৮ · অ্যাপোক্যালিপটিক এআই",
+      chapter8: "অধ্যায় ০৮",
+      nandiHeading: "অ্যাপোক্যালিপটিক এআই",
+      preview: "ইন্টারনেট বন্ধ হলে আপনার গবেষণার কী হবে? নন্দীর ভাবনা হলো সংযোগ ছাড়াও ব্যক্তিগত এআইয়ের সাহায্যে নিজের জ্ঞান হাতের কাছে রাখা।",
+      editionFull: "সম্পূর্ণ সংস্করণ",
+      showXmr: "আসল Monero ঠিকানা ও QR কোড দেখুন",
+      xmrWarning: "এই ঠিকানায় আসল XMR জমা হয়। স্বয়ংক্রিয়ভাবে বই খোলার ব্যবস্থা এখনও চালু হয়নি। অষ্টম অধ্যায়ের জন্য এখনই টাকা পাঠাবেন না।",
+      xmrLabel: "Book of Privacy · Monero মেইননেট",
+      copyBook: "XMR ঠিকানা কপি করুন",
+      free: "প্রথম সাতটি অধ্যায় বিনামূল্যে",
+      routineHeading: "ব্যক্তিগত নিরাপত্তার দৈনন্দিন অভ্যাস",
+      glossaryHeading: "শব্দকোষ",
+      chapter1: "অধ্যায় ০১",
+      chapter2: "অধ্যায় ০২",
+      chapter3: "অধ্যায় ০৩",
+      chapter4: "অধ্যায় ০৪",
+      reference: "সহায়ক অংশ",
+      quickCheck: "দ্রুত যাচাই",
+      torP1: "ওয়েবসাইট ও নেটওয়ার্ক পরিচালকেরা আপনার IP ঠিকানা, ব্রাউজারের বৈশিষ্ট্য, অ্যাকাউন্ট পরিচয় ও কার্যকলাপের মতো তথ্য সংগ্রহ করতে পারে। ট্র্যাকার বিভিন্ন সাইটে আপনার ভিজিটের যোগসূত্র তৈরি করতে পারে। Tor Browser একাধিক স্বেচ্ছাসেবী রিলের মাধ্যমে ওয়েব ট্রাফিক পাঠায়। এতে গন্তব্য সাইটের পক্ষে আপনার নেটওয়ার্ক ঠিকানা জানা এবং স্থানীয় নেটওয়ার্কের পক্ষে আপনি কোন সাইট দেখছেন তা জানা কঠিন হয়।",
+      torP2: "Tor কাউকে অদৃশ্য করে না। ব্যক্তিগত অ্যাকাউন্টে সাইন ইন করলে সেবাটি আপনার পরিচয় জানতে পারে। বাইরের অ্যাপে খোলা ফাইল Tor-এর বাইরে নেটওয়ার্ক সংযোগ করতে পারে। সংযোগের দুই প্রান্ত পর্যবেক্ষণকারী কেউ ট্রাফিকের মিল খুঁজে পেতে পারে। আপনি নিজে প্রকাশ করা তথ্য বা আগে থেকেই আক্রান্ত ডিভাইস থেকেও Tor Browser সুরক্ষা দিতে পারে না।",
+      torInstall1: "Tor Project-এর ঠিকানা নিজে লিখে বা বিশ্বস্ত বুকমার্ক ব্যবহার করে অফিসিয়াল ওয়েবসাইটে যান। ডোমেইনটি ঠিক torproject.org কি না এবং সংযোগ HTTPS ব্যবহার করছে কি না দেখুন।",
+      torInstall2: "অফিসিয়াল ডাউনলোড পেজ থেকে আপনার অপারেটিং সিস্টেমের জন্য Tor Browser নামান। অনানুষ্ঠানিক মিরর, বিজ্ঞাপন ও অযাচিত লিংক এড়িয়ে চলুন।",
+      torInstall3: "Tor Project-এর নির্দেশনা মেনে ইনস্টল করুন। সফটওয়্যার স্বাক্ষর বা চেকসম যাচাইয়ের ব্যবস্থা দিলে এবং আপনি তা জানলে ইনস্টলের আগে ডাউনলোড যাচাই করুন।",
+      torInstall4: "Tor Browser খুলে সংযোগ করুন। নেটওয়ার্ক Tor আটকে দিলে ব্রাউজারের নিজস্ব সংযোগ-সহায়তা ব্যবহার করুন এবং Tor Project-এর হালনাগাদ নির্দেশনা অনুসরণ করুন। অজানা প্রক্সি এক্সটেনশন বা কনফিগারেশন ফাইল ইনস্টল করবেন না।",
+      torInstall5: "Tor Browser হালনাগাদ রাখুন। আপডেটে নিরাপত্তা সমস্যা ঠিক হয় এবং অনন্য কনফিগারেশন দিয়ে ব্রাউজারকে শনাক্ত করা কঠিন হয়।",
+      torInstallNote: "সংস্করণভেদে পর্দার ধাপ বদলাতে পারে। ইনস্টলেশনের জন্য তৃতীয় পক্ষের পুরোনো নির্দেশনার বদলে অফিসিয়াল হালনাগাদ নির্দেশনা ব্যবহার করুন।",
+      torHabit1: "যে কাজে Tor দরকার, সে কাজের জন্য Tor Browser ব্যবহার করুন। অন্য ব্রাউজার বা অ্যাপ স্বয়ংক্রিয়ভাবে Tor ব্যবহার করে ধরে নেবেন না।",
+      torHabit2: "ব্রাউজিংকে নিজের পরিচয় থেকে আলাদা রাখতে চাইলে পরিচয় প্রকাশ করে এমন অ্যাকাউন্টে সাইন ইন এড়িয়ে চলুন।",
+      torHabit3: "বিশেষ কারণ ছাড়া অতিরিক্ত এক্সটেনশন ইনস্টল, উন্নত সেটিং পরিবর্তন বা অস্বাভাবিকভাবে উইন্ডোর আকার বদলাবেন না। স্বতন্ত্র কনফিগারেশনে আপনাকে সহজে শনাক্ত করা যায়।",
+      torHabit4: "ডাউনলোড করা নথি সাবধানে খুলুন। Office ও PDF ফাইল খুললে বাইরের সেবায় যোগাযোগ করতে পারে। উপযুক্ত হলে অফলাইনে দেখুন বা Tor Browser-এর নিজস্ব ডকুমেন্ট ভিউয়ার ব্যবহার করুন।",
+      torHabit5: "Tor দিয়ে টরেন্ট ব্যবহার করবেন না। এতে নেটওয়ার্ক ঠিকানা প্রকাশ পেতে পারে এবং রিলের সম্পদ খরচ হয়।",
+      torHabit6: "HTTPS এখনও জরুরি। Tor সাইট পর্যন্ত যাওয়ার পথ সুরক্ষিত করে, আর HTTPS আপনার ব্রাউজার ও সাইটের মধ্যে সংযোগের বিষয়বস্তু সুরক্ষিত করে।",
+      torQuick: "সংবেদনশীল ব্রাউজিংয়ের আগে অফিসিয়াল উৎস থেকে Tor Browser খুলেছেন কি না, এটি হালনাগাদ কি না এবং সাইন ইন করবেন কি না বুঝে নিন। অপারেটিং সিস্টেম হালনাগাদ রাখুন। Tor সংযোগ দেখা মানেই ডিভাইসের প্রতিটি অ্যাপ সুরক্ষিত, এমন নয়।",
+      onionP1: "Onion service হলো Tor নেটওয়ার্কে পাওয়া যায় এমন ওয়েবসাইট বা অন্য সেবা। এর ঠিকানার শেষে .onion থাকে। সংযোগ Tor-এর ভেতর দিয়ে যায় এবং ঠিকানাটি ক্রিপ্টোগ্রাফিকভাবে সেবাটিকে শনাক্ত করে। আধুনিক onion ঠিকানা দীর্ঘ ও মনে রাখা কঠিন, তাই সামান্য টাইপোতেও ভুল জায়গায় যেতে পারেন বা সাইটটি নাও খুলতে পারে।",
+      onionP2: "Onion service ব্যক্তিগত প্রকাশনা, যোগাযোগ এবং নেটওয়ার্ক সীমাবদ্ধতায় থাকা মানুষের সেবা-প্রবেশে সহায়তা করতে পারে। .onion থাকলেই সেবা বৈধ, নিরাপদ বা আইনসম্মত প্রমাণ হয় না। প্রতারকেরাও onion service চালাতে পারে।",
+      onionP3: "সেবার অফিসিয়াল ও স্বাধীনভাবে বিশ্বস্ত উৎস থেকে onion ঠিকানা নিন। পরিচিত প্রতিষ্ঠানের ক্ষেত্রে তার প্রতিষ্ঠিত ওয়েবসাইট বা যাচাইকৃত অ্যাকাউন্ট থেকে লিংক অনুসরণ করুন। ঠিকানা সতর্কভাবে মিলিয়ে দেখুন। শুধু ফোরাম পোস্ট, সরাসরি বার্তা, অনুসন্ধান ফল বা স্পনসর করা তালিকায় পাওয়া ঠিকানা নিয়ে সতর্ক থাকুন।",
+      onionP4: "সেবাটি স্বাক্ষরিত ঘোষণা বা অন্য যাচাই-পদ্ধতি দিলে তার প্রতিষ্ঠিত অফিসিয়াল সাইটের নির্দেশনা অনুসরণ করুন। শুধু লিংক পরীক্ষা করতে পাসওয়ার্ড, পুনরুদ্ধার বাক্য বা অর্থপ্রদানের তথ্য দেবেন না। পরিচিত লোগো ও পেশাদার নকশা সত্যতার প্রমাণ নয়।",
+      onionP5: "সাইট তাড়াহুড়ো করালে, ওয়ালেটের পুনরুদ্ধার বাক্য চাইলে, অজানা প্রোগ্রাম ইনস্টল করতে বললে বা অস্বাভাবিক পদ্ধতিতে অর্থ চাইলে থামুন। শুধু Tor ব্যবহার করে বলে কোনো সাইটকে “অফিসিয়াল” দাবি করলে সন্দেহ করুন। অপরিচিত সাইটে একই পাসওয়ার্ড ব্যবহার করবেন না। ভুয়া সেবা মনে হলে ট্যাব বন্ধ করুন, কিছু ডাউনলোড করবেন না এবং পরিচিত যোগাযোগপথে প্রতিষ্ঠানের সঙ্গে যোগাযোগ করুন।",
+      onionQuick: "বিশ্বস্ত উৎস থেকে হুবহু ঠিকানা নিন, তথ্য দেওয়ার আগে মিলিয়ে দেখুন এবং সেবাটিকেও যাচাই করুন। Tor সংযোগ রক্ষা করতে পারে, কিন্তু গন্তব্য পরিচালনাকারীর বিশ্বাসযোগ্যতা যাচাই করে না।",
+      moneroP1: "অনেক ব্লকচেইনে লেনদেনের তথ্য সবার দেখার জন্য প্রকাশিত থাকে। ঠিকানায় ব্যক্তির নাম না থাকলেও লেনদেনের পরিমাণ, সময় ও পারস্পরিক যোগসূত্র থেকে ধরন বোঝা যেতে পারে। এক্সচেঞ্জ ও অন্যান্য সেবাও পরিচয় ও অ্যাকাউন্টের তথ্য সংগ্রহ করতে পারে। ছদ্মনামযুক্ত ঠিকানা মানেই পরিচয়হীন ব্যক্তি নয়।",
+      moneroP2: "Monero প্রোটোকলের গোপনীয়তা-পদ্ধতি দিয়ে নিজস্ব ব্লকচেইনে লেনদেনের বিবরণ আড়াল করার জন্য তৈরি। তাতেও সব পরিস্থিতিতে ব্যবহারকারীর পরিচয় গোপন থাকে না। নেটওয়ার্ক পর্যবেক্ষণ, ডিভাইস আক্রান্ত হওয়া, এক্সচেঞ্জের রেকর্ড, ব্যক্তিগত তথ্য পুনর্ব্যবহার ও স্বেচ্ছায় তথ্য প্রকাশ—এসব কার্যকলাপকে ব্যক্তির সঙ্গে যুক্ত করতে পারে। ওয়ালেট ও সেবার নিরাপত্তা ও নির্ভরযোগ্যতাও একরকম নয়।",
+      moneroP3: "ওয়ালেট ব্যয়ের অনুমোদনকারী কী পরিচালনা করে। পুনরুদ্ধার বাক্য দিয়ে অর্থে প্রবেশাধিকার ফেরত পাওয়া যায়, তাই এটি যার হাতে যাবে সে অর্থ নিতে পারে। বাক্যটিকে আপনার সিন্দুকের সবচেয়ে সংবেদনশীল চাবির মতো সুরক্ষিত রাখুন।",
+      moneroWallet1: "প্রকল্পের অফিসিয়াল ওয়েবসাইট বা সেখান থেকে লিংক করা পরিচিত অ্যাপ স্টোর থেকে ওয়ালেট সফটওয়্যার নিন। প্রকাশক যাচাই করুন এবং অনুসন্ধান বিজ্ঞাপন ও নকল নাম থেকে সাবধান থাকুন।",
+      moneroWallet2: "নিজের নিয়ন্ত্রণে থাকা হালনাগাদ ডিভাইসে ওয়ালেট তৈরি করুন। পুনরুদ্ধার বাক্য কীভাবে লিখে রাখতে হবে, ওয়ালেটের নির্দেশনা অনুসরণ করুন।",
+      moneroWallet3: "কাগজে বা উপযুক্ত অফলাইন মাধ্যমে বাক্যটি লিখে নিরাপদে রাখুন। ছবি তুলবেন না, ইমেইল করবেন না, ক্লাউড নোটে রাখবেন না বা সহায়তা কর্মীদের দেবেন না।",
+      moneroWallet4: "দ্বিতীয় নিরাপদ ব্যাকআপ দরকার কি না বিবেচনা করুন। চুরি, আগুন, পানি ও অননুমোদিত প্রবেশ থেকে ব্যাকআপ রক্ষা করুন। খুব সহজে খুঁজে পাওয়া যায় এমন ব্যাকআপ না থাকার মতোই ঝুঁকিপূর্ণ হতে পারে।",
+      moneroWallet5: "নির্ভর করার আগে খালি বা অল্প অর্থের ওয়ালেটে পুনরুদ্ধার পদ্ধতি পরীক্ষা করুন। আসল পুনরুদ্ধার বাক্য কখনো ওয়েবসাইট, চ্যাট বা অযাচিত সহায়তা ফর্মে লিখবেন না।",
+      moneroP4: "আইনসম্মত স্থানান্তরের আগে বিশ্বস্ত মাধ্যমে প্রাপক ও ঠিকানা নিশ্চিত করুন। ম্যালওয়্যার কপি করা ঠিকানা বদলে দিতে পারে, তাই অনুমোদনের আগে ওয়ালেটে সম্পূর্ণ ঠিকানা মিলিয়ে নিন। নেটওয়ার্ক, পরিমাণ ও ফি দেখুন। নতুন প্রাপক বা বড় অঙ্কের ক্ষেত্রে আগে ছোট পরীক্ষামূলক স্থানান্তর করে আলাদা মাধ্যমে প্রাপ্তি নিশ্চিত করুন।",
+      moneroP5: "ব্লকচেইন স্থানান্তর সাধারণত ফেরানো কঠিন বা অসম্ভব। কেউ হুমকি দিলে, নিশ্চিত মুনাফার প্রতিশ্রুতি দিলে, জরুরি কারিগরি সহায়তার দাবি করলে বা পুনরুদ্ধার বাক্য চাইলে অর্থ পাঠাবেন না। ব্যক্তিগত হিসাব ও আইনি দায়ে দরকারি রেকর্ড রাখুন। ক্রিপ্টোকারেন্সি রাখার বা পাঠানোর আগে অস্থিরতা, হেফাজতের ঝুঁকি, ফি ও স্থানীয় করবিধি বিবেচনা করুন।",
+      moneroQuick: "প্রতিটি স্থানান্তরের আগে থামুন। ব্যবহৃত ডিভাইসে প্রাপক, ঠিকানা, পরিমাণ ও নেটওয়ার্ক যাচাই করুন। পুনরুদ্ধার বাক্য অফলাইনে সুরক্ষিত রাখুন। গোপনীয়তার ফিচার প্রতারণা ঠেকায় না বা ভুল ঠিকানায় পাঠানো অর্থ ফেরায় না।",
+      chatP1: "পাবলিক চ্যানেল সবার দেখার জন্য। ব্যক্তিগত গ্রুপে সদস্য সীমিত হলেও প্রশাসক বা প্ল্যাটফর্ম তথ্য দেখতে পারে। প্রান্ত-থেকে-প্রান্ত এনক্রিপশন এমনভাবে তৈরি, যাতে কেবল যোগাযোগের দুই প্রান্ত বার্তার বিষয়বস্তু পড়তে পারে। এতে কে, কখন বা কতবার যোগাযোগ করেছে তা স্বয়ংক্রিয়ভাবে গোপন হয় না। ব্যাকআপ, সংযুক্ত ডিভাইস, বিজ্ঞপ্তি, স্ক্রিনশট ও প্রাপক বার্তা প্রকাশ করতে পারে।",
+      chatP2: "Signal ও SimpleX Chat ব্যক্তিগত যোগাযোগের জন্য তৈরি সরঞ্জামের উদাহরণ। ফিচার ও ডিফল্ট বদলাতে পারে, তাই অ্যাপের বর্তমান নথি ও সেটিং দেখুন। অফিসিয়াল ওয়েবসাইট বা অ্যাপ স্টোরের সঠিক লিংক থেকে ইনস্টল করুন। সংবেদনশীল তথ্য দেওয়ার আগে সঠিক ব্যক্তিকে নির্বাচন করেছেন কি না নিশ্চিত হন।",
+      chatP3: "উচ্চ ঝুঁকির কথোপকথনে দ্বিতীয় বিশ্বস্ত মাধ্যম দিয়ে অপর ব্যক্তির পরিচয় যাচাই করুন অথবা অ্যাপের নিরাপত্তা নম্বর/পরিচয় যাচাই ফিচার ব্যবহার করুন। অ্যাপ পুনরায় ইনস্টল বা ডিভাইস বদলালে যাচাইকরণ কোড বদলাতে পারে, তবে সংবেদনশীল আলোচনা চালানোর আগে নিশ্চিত করুন। সংযুক্ত ডিভাইস পর্যালোচনা করে অব্যবহৃতগুলো সরান। শক্তিশালী ডিভাইস লক দিন এবং অন্যরা পর্দা দেখতে পারলে বিজ্ঞপ্তির পূর্বরূপ লুকান।",
+      chatHabit1: "প্রাপকের যতটুকু দরকার ততটুকুই পাঠান। এনক্রিপশন প্রাপককে বার্তা ফরোয়ার্ড, ছবি তোলা বা বর্ণনা করা থেকে আটকায় না।",
+      chatHabit2: "গ্রুপের সদস্যদের বিষয়ে সতর্ক থাকুন। সংবেদনশীল বিষয়ে কথা বলার আগে অংশগ্রহণকারী ও সদস্যতালিকা যাচাই করুন।",
+      chatHabit3: "মুছে যাওয়া বার্তাকে কপি কমানোর উপায় হিসেবে দেখুন, বার্তা সংরক্ষণ অসম্ভব করার নিশ্চয়তা হিসেবে নয়।",
+      chatHabit4: "অ্যাপ হালনাগাদ রাখুন এবং নিরাপত্তা সেটিং বুঝে ব্যবহার করুন। বেশি কড়া সেটিং সুবিধা বা পুনরুদ্ধারে প্রভাব ফেলতে পারে।",
+      chatHabit5: "অ্যাকাউন্ট বা ডিভাইস আক্রান্ত হতে পারে মনে হলে সংবেদনশীল তথ্য পাঠানো থামান, বিশ্বস্ত মাধ্যমে অপর ব্যক্তির সঙ্গে যোগাযোগ করুন এবং সেবার পুনরুদ্ধার নির্দেশনা অনুসরণ করুন।",
+      chatQuick: "যোগাযোগের ব্যক্তিকে যাচাই করুন, কে কথোপকথন দেখতে পারে দেখুন, সংযুক্ত ডিভাইস পরীক্ষা করুন এবং প্রাপক বার্তা রেখে দিলে কী হতে পারে ভাবুন। নিরাপদ চ্যানেল ব্যবহার করুন, তবে কী পাঠাচ্ছেন সে বিষয়ে বিবেচনা করুন।",
+      pgpP1: "গোপনীয়তা শুধু পরিচয় লুকানো নয়। অননুমোদিত প্রবেশ, পরিবর্তন, বাধা দেওয়া ও ছদ্মবেশ থেকে তথ্য রক্ষাও এর অংশ। Pretty Good Privacy (PGP) হলো তথ্য এনক্রিপ্ট ও ডিজিটাল স্বাক্ষর তৈরির ক্রিপ্টোগ্রাফিক বিন্যাস ও পদ্ধতির সমষ্টি। OpenPGP হলো GnuPG-এর মতো সরঞ্জামে ব্যবহৃত আন্তঃকার্যকর মান।",
+      pgpP2: "প্রাপকের পাবলিক কী দিয়ে বার্তা এনক্রিপ্ট করলে সংশ্লিষ্ট প্রাইভেট কী ছাড়া অন্যদের কাছে বিষয়বস্তু অপাঠ্য থাকার কথা। PGP গোপন চিঠিপত্র, সংবেদনশীল ফাইল ও স্বাক্ষরিত যোগাযোগ যাচাইয়ে সাহায্য করতে পারে। এটি সব মেটাডেটা গোপন করে না বা আক্রান্ত ডিভাইস সুরক্ষিত করে না।",
+      pgpP3: "পাবলিক-কী ক্রিপ্টোগ্রাফিতে গাণিতিকভাবে সম্পর্কিত একজোড়া কী থাকে। পাবলিক কী শেয়ার করা যায়, যাতে অন্যেরা মালিকের জন্য বার্তা এনক্রিপ্ট ও স্বাক্ষর যাচাই করতে পারে। প্রাইভেট কী দিয়ে বার্তা ডিক্রিপ্ট ও স্বাক্ষর তৈরি হয়, তাই এটি মালিকের নিয়ন্ত্রণে রাখতে হবে। কখনো শেয়ার করবেন না বা অবিশ্বস্ত সাইটে তুলবেন না। পাসফ্রেজ সংরক্ষিত প্রাইভেট কী সুরক্ষিত রাখে, তবে আক্রান্ত ডিভাইসে ব্যবহারের সময় নয়।",
+      pgpP4: "OpenPGP পরিচালনার অ্যাপের মধ্যে আছে উপযুক্ত ডেস্কটপ ইন্টারফেসসহ GnuPG, Windows-এ Kleopatra-সহ Gpg4win, macOS-এ GPG Suite এবং Android-এ OpenKeychain। প্রাপ্যতা ও রক্ষণাবেক্ষণ বদলাতে পারে, তাই বর্তমান প্ল্যাটফর্ম ও রিলিজ অফিসিয়াল প্রকল্প সাইটে দেখুন।",
+      pgpP5: "GPG4USB পুরোনো অ্যাপ্লিকেশন। এর বর্তমান রক্ষণাবেক্ষণ ও নিরাপত্তা স্বাধীনভাবে নিশ্চিত না হলে সংবেদনশীল আধুনিক যোগাযোগে এটি ব্যবহার করবেন না। সক্রিয়ভাবে রক্ষণাবেক্ষণ করা সফটওয়্যার বেছে নিন, অফিসিয়াল প্রকল্প থেকে নামান এবং নির্দেশনা মেনে সত্যতা যাচাই করুন।",
+      pgpLink1: "<a href=\"https://gnupg.org/\">GnuPG</a>",
+      pgpLink2: "<a href=\"https://www.gpg4win.org/\">Gpg4win</a>",
+      pgpLink3: "<a href=\"https://gpgtools.org/\">GPG Suite</a>",
+      pgpLink4: "<a href=\"https://www.openkeychain.org/\">OpenKeychain</a>",
+      pgpLink5: "<a href=\"https://www.gpg4usb.org/download.html\">GPG4USB ডাউনলোড</a> ও <a href=\"https://www.gpg4usb.org/docu.html\">নথি</a> (পুরোনো প্রকল্প)",
+      pgpP6: "আপনার OpenPGP অ্যাপের কী তৈরির ধাপ অনুসরণ করুন। পর্দা ভিন্ন হলেও সাধারণত পরিচয়ের নাম, কী-এর ধরন ও আকার, মেয়াদ এবং পাসফ্রেজ বেছে নিতে হয়। কারণ না বুঝলে বর্তমান ডিফল্ট ব্যবহার করুন। নিজের নিয়ন্ত্রণের ডিভাইসে স্থানীয়ভাবে কী তৈরি করুন। কী-তে থাকা নাম, ইমেইল ও মন্তব্য প্রাপকেরা দেখতে পারেন।",
+      pgpP7: "পাবলিক কী সাধারণত ASCII-armored লেখা হিসেবে শেয়ার হয়। অ্যাপের রপ্তানি বা কপি ফাংশনে সম্পূর্ণ ব্লক নিন। নিচের নমুনাটি কার্যকর কী নয়।",
+      pgpP8: "চেকসম বা অখণ্ডতা-তথ্য থাকলে তা অনিচ্ছাকৃতভাবে তথ্য নষ্ট হওয়া শনাক্ত করতে পারে। কিন্তু কীটি প্রত্যাশিত ব্যক্তির, তা প্রমাণ করে না।",
+      pgpP9: "প্রাইভেট কী রপ্তানিতে গোপন তথ্য থাকে। এটি পোস্ট, সাধারণ চ্যাটে পাঠানো বা ওয়েবসাইটে পেস্ট করবেন না। শক্তিশালী এনক্রিপশনে ব্যাকআপ সুরক্ষিত করুন, প্রবেশ-নিয়ন্ত্রিত স্থানে রাখুন এবং নির্ভর করার আগে পুনরুদ্ধার সম্ভব কি না যাচাই করুন।",
+      pgpP10: "ফিঙ্গারপ্রিন্ট একটি পাবলিক কী শনাক্ত করে। সরাসরি দেখা বা আগে থেকে যাচাইকৃত ফোন নম্বরের মতো আলাদা বিশ্বস্ত মাধ্যমে মালিকের সঙ্গে সম্পূর্ণ ফিঙ্গারপ্রিন্ট মিলিয়ে নিন। নাম বা ইমেইল মিলে গেলেই কী বিশ্বাস করবেন না। ফিঙ্গারপ্রিন্ট আপনার কাছে কোন কী আছে তা নিশ্চিত করে, কিন্তু সেটি কে নিয়ন্ত্রণ করে তা আলাদাভাবে যাচাই করতে হবে।",
+      pgpP11: "এটি কেবল উদাহরণ ফিঙ্গারপ্রিন্ট। এটি পাসওয়ার্ড, প্রাইভেট কী বা যাচাইকরণ কোড নয়।",
+      pgpP12: "প্রেরক প্রাপকের পাবলিক কী সংগ্রহ ও যাচাই করে বার্তা এনক্রিপ্ট করেন। প্রাপক সংশ্লিষ্ট প্রাইভেট কী দিয়ে তা ডিক্রিপ্ট করেন। যোগাযোগের চ্যানেলে প্রেরক, প্রাপক, সময় ও বার্তার আকার প্রকাশ পেতে পারে। এনক্রিপশন প্রেরকের পরিচয় প্রমাণ করে না। সে জন্য ডিজিটাল স্বাক্ষর ও স্বাক্ষরকারী কী-এর ফিঙ্গারপ্রিন্ট যাচাই করুন।",
+      pgpP13: "সামঞ্জস্যপূর্ণ OpenPGP সফটওয়্যারে সম্পূর্ণ এনক্রিপ্ট করা বার্তা খুলুন। অ্যাপটি মিলে যাওয়া প্রাইভেট কী শনাক্ত করে পাসফ্রেজ চাইতে পারে। অ্যাপের ভেতর ডিক্রিপ্ট করা লেখা পড়ুন এবং অপ্রয়োজনীয় প্লেইনটেক্সট কপি এড়ান। বার্তা ডিক্রিপ্ট করতে প্রাইভেট কী রপ্তানি দরকার নেই। “No data” মানে ইনপুট ফাঁকা, অসম্পূর্ণ বা বৈধ এনক্রিপ্ট করা বার্তা নয়। সমস্যা সমাধানে প্রাইভেট কী বা পাসফ্রেজ ওয়েবসাইটে পেস্ট করবেন না।",
+      pgpP14: "সেবা নিবন্ধিত পাবলিক কী দিয়ে এলোমেলো চ্যালেঞ্জ এনক্রিপ্ট করতে পারে। ডিক্রিপ্ট করে প্রয়োজনীয় উত্তর ফেরত দিলে সংশ্লিষ্ট প্রাইভেট কী ব্যবহারের ক্ষমতা বোঝায়। কেবল নথিভুক্ত বৈধ সেবা-প্রক্রিয়ায় এটি করুন। অপ্রত্যাশিত চ্যালেঞ্জ সন্দেহজনক মনে করুন। ফিশিং পেজ দিয়ে মানুষকে তথ্য ডিক্রিপ্ট বা উত্তর প্রকাশে প্রলুব্ধ করা যায়। পরিচিত ঠিকানা দিয়ে সাইটে গিয়ে অনুরোধ যাচাই করুন। শুধু PGP নিরাপদ বহু-ধাপ যাচাইকরণের নিশ্চয়তা দেয় না।",
+      pgpP15: "ডিজিটাল স্বাক্ষর দেখাতে সাহায্য করে যে কোনো বিষয়বস্তু নির্দিষ্ট প্রাইভেট কীধারী স্বাক্ষর করেছেন এবং পরে বদলায়নি। এতে স্বাক্ষরকারী সৎ বা কী চুরি হয়নি, তা প্রমাণিত হয় না। নির্ভর করার আগে স্বাক্ষর ও ফিঙ্গারপ্রিন্ট স্বাধীনভাবে যাচাই করুন।",
+      pgpPractice1: "প্রাইভেট কী ও পাসফ্রেজ গোপন রাখুন।",
+      pgpPractice2: "দীর্ঘ, অনন্য পাসফ্রেজ ব্যবহার করুন এবং ডিভাইস ও এনক্রিপশন সফটওয়্যার হালনাগাদ রাখুন।",
+      pgpPractice3: "সুরক্ষিত ব্যাকআপ তৈরি করুন এবং পুনরুদ্ধার করা যায় কি না যাচাই করুন।",
+      pgpPractice4: "পাবলিক কী বিশ্বাসের আগে আলাদা মাধ্যমে ফিঙ্গারপ্রিন্ট যাচাই করুন।",
+      pgpPractice5: "রক্ষণাবেক্ষণ করা সফটওয়্যার বেছে নিয়ে অফিসিয়াল ইনস্টলেশন নির্দেশনা অনুসরণ করুন।",
+      pgpPractice6: "ডিক্রিপ্ট করা বার্তার অপ্রয়োজনীয় কপি কম রাখুন।",
+      pgpPractice7: "কী হারালে বা আক্রান্ত হলে নথিভুক্ত পদ্ধতিতে বাতিল করুন, বিশ্বস্ত মাধ্যমে যোগাযোগকারীদের জানান এবং নতুন কী তৈরি করুন।",
+      pgpPractice8: "এনক্রিপশন সব মেটাডেটা গোপন করে না বা অবিশ্বস্ত ওয়েবসাইটকে নিরাপদ করে না।",
+      pgpP16: "PGP বার্তা ও ফাইল এনক্রিপ্ট, ডিজিটাল স্বাক্ষর সমর্থন এবং নির্দিষ্ট কী কারও নিয়ন্ত্রণে আছে তা দেখাতে পারে। এর সুফল নির্ভর করে সঠিক কী ব্যবস্থাপনা, যাচাইকৃত পরিচয়, রক্ষণাবেক্ষণ করা সফটওয়্যার ও নিরাপদ ডিভাইসের ওপর।",
+      bsP1: "BasicSwap হলো ওপেন-সোর্স বিকেন্দ্রীকৃত এক্সচেঞ্জ, যা পিয়ার-টু-পিয়ার ক্রিপ্টোকারেন্সি বিনিময়ে সহায়তা করে। এটি Particl-এর বিকেন্দ্রীকৃত মেসেজিং অবকাঠামো দিয়ে অফার ছড়ায় ও যোগাযোগ সমন্বয় করে। অ্যাটমিক সোয়াপ কেন্দ্রীয় এক্সচেঞ্জের হেফাজত ছাড়া সম্পদ বিনিময়ের জন্য তৈরি, তবে সফটওয়্যার, নেটওয়ার্ক, অপর পক্ষ ও বাজারের ঝুঁকি থাকে।",
+      bsP2: "এই অধ্যায়ে Windows 10-এ নেটিভ ইনস্টলেশনের একটি পরীক্ষা নথিভুক্ত হয়েছে। BasicSwap-এর ডেভেলপাররা নেটিভ Windows ব্যবহার নিরুৎসাহিত করেছেন। কমান্ড ও সামঞ্জস্যের তথ্য নির্দিষ্ট সংস্করণভিত্তিক, পুরোনো হতে পারে এবং ব্যবহারের আগে <a href=\"https://basicswapdex.com/\">বর্তমান অফিসিয়াল নথিতে</a> যাচাই করা উচিত। এটি বাস্তব অর্থে ইনস্টল বা ট্রেডের সুপারিশ নয়।",
+      bsP3: "পরীক্ষায় Python, Git, pip, Microsoft C++ Build Tools, GnuPG, Monero সফটওয়্যার, Particl Core ও Chrome ব্যবহৃত হয়েছিল। পুরো Monero ব্লকচেইন স্থানীয়ভাবে না রাখতে রিমোট নোড ব্যবহার করা হয়েছিল।",
+      bsEnv1: "Windows 10",
+      bsEnv2: "Python 3.14.2",
+      bsEnv3: "Git 2.45.1",
+      bsEnv4: "BasicSwap 0.19.5",
+      bsEnv5: "Cmder টার্মিনাল",
+      bsEnv6: "অ্যাপ্লিকেশন ও ওয়ালেটের তথ্য রাখার জন্য F: ড্রাইভ",
+      bsP4: "এই প্রতিবেদন অন্য সংস্করণের সামঞ্জস্য প্রতিষ্ঠা করে না। এগোনোর আগে <a href=\"https://github.com/basicswap/basicswap\">অফিসিয়াল সোর্স রিপোজিটরি</a> ও প্রকল্পের বর্তমান নির্দেশনা দেখুন।",
+      bsP5: "পরীক্ষায় Cmder দিয়ে রিপোজিটরিটি F:\\basicswap-এ ক্লোন করা হয়েছিল:",
+      bsP6: "রিপোজিটরির নির্দেশনা ও রিলিজ ট্যাগ পর্যালোচনা করুন। একই ফল পুনরায় পেতে, সর্বশেষ ব্রাঞ্চ এই ধাপের সঙ্গে মানানসই ধরে না নিয়ে যাচাইকৃত রিলিজ ব্যবহার করুন।",
+      bsP7: "পরীক্ষায় Python 3.14.2 ব্যবহৃত হয়েছিল। একটি সেটআপে ইনস্টল সফল হওয়া সব নির্ভরতা বা পরবর্তী রিলিজের সামঞ্জস্য প্রমাণ করে না।",
+      bsP8: "কিছু নির্ভরতা নেটিভ কোড কম্পাইল করতে পারে। পরীক্ষায় C++ ওয়ার্কলোডসহ Microsoft Visual Studio 2022 Build Tools ইনস্টল করা হয়েছিল:",
+      bsP9: "Help আউটপুট শুধু দেখায় যে প্রস্তুতি কমান্ড চালু হতে পারে। এটি ওয়ালেট সেটআপ, নেটওয়ার্ক সিঙ্ক বা সফল সোয়াপ যাচাই করে না।",
+      bsArch1: "ব্রাউজার: স্থানীয় গ্রাফিক্যাল ইন্টারফেস দেখায়।",
+      bsArch2: "BasicSwap: Python অ্যাপ্লিকেশন ও সোয়াপ সমন্বয়কারী।",
+      bsArch3: "Monero: ওয়ালেট ও লেনদেনের সুবিধা।",
+      bsArch4: "Particl: বিকেন্দ্রীকৃত মেসেজিং ও পিয়ার-টু-পিয়ার যোগাযোগ।",
+      bsArch5: "রিমোট নোড: পরীক্ষায় Monero ব্লকচেইনের তথ্য দেয়।",
+      bsArch6: "পিয়ার-টু-পিয়ার নেটওয়ার্ক: অফার ছড়ায় ও ট্রেড যোগাযোগে সহায়তা করে।",
+      bsP10: "পরীক্ষায় আলাদা ডেটা ডিরেক্টরি ব্যবহার করে Bitcoin বাদ দিয়ে Monero ও Particl চালু করা হয়েছিল:",
+      bsP11: "প্রস্তুতি টুল ক্রিপ্টোকারেন্সি সফটওয়্যার নামাতে, স্বাক্ষর যাচাই, এক্সিকিউটেবল বের করা ও ওয়ালেট শুরু করতে পারে। সেটআপ অনুমোদনের আগে বর্তমান প্রম্পট ও অফিসিয়াল নির্দেশনা পড়ুন। পুনরুদ্ধার বাক্য কখনো ওয়েবসাইট, চ্যাট বা সহায়তা অনুরোধে পেস্ট করবেন না। অফলাইনে নিরাপদে রাখুন। যার হাতে এটি যাবে সে ওয়ালেট পেতে পারে। ফাঁস হলে ওয়ালেট আক্রান্ত ধরে নিয়ে নতুন ওয়ালেটে অর্থ দেওয়ার আগে প্রকল্পের পুনরুদ্ধার নির্দেশনা মানুন।",
+      bsP12: "রিমোট নোড স্থানীয়ভাবে পুরো ব্লকচেইন রাখার প্রয়োজন কমায়, তবে পরিচালনাকারী সংযোগের মেটাডেটা ও ওয়ালেটের অনুসন্ধান দেখতে পারেন। পাবলিক নোড অনির্ভরযোগ্য হতে বা বন্ধ হয়ে যেতে পারে। ঝুঁকি-পরিকল্পনায় দরকার হলে নিজে চালানো বা অন্যভাবে বিশ্বস্ত নোড ব্যবহার করুন।",
+      bsP13: "পরীক্ষায় F:\\BasicSwapData\\basicswap.json সম্পাদনা করে Monero কনফিগারেশন অংশে এ ধরনের সেটিং ব্যবহার করা হয়েছিল:",
+      bsP14: "এই ঠিকানাটি পরীক্ষার তথ্য, বর্তমান সুপারিশ নয়। বিশ্বস্ত ও হালনাগাদ উৎসে যাচাই করুন। পোর্ট খোলা মানেই RPC ঠিকানা আসল, সিঙ্ক করা বা নিরাপদ—এমন নয়। ওয়ালেট RPC পোর্ট পাবলিক ইন্টারনেটে প্রকাশ করবেন না। পরীক্ষায় PowerShell-এর Test-NetConnection ও curl.exe দিয়ে সংযোগ দেখা হয়েছিল। অবিশ্বস্ত নোডে সংবেদনশীল ওয়ালেট তথ্য পাঠাবেন না।",
+      bsP15: "পরীক্ষায় BasicSwap মডিউলে AttributeError: module 'signal' has no attribute 'SIGHUP' ত্রুটি দেখা দেয়। নেটিভ Windows Python-এ SIGHUP নেই। স্থানীয় সমাধানে সিগন্যাল নিবন্ধনের আগে সেটি আছে কি না পরীক্ষা করা হয়েছিল:",
+      bsP16: "প্রভাবিত ফাইলের পথ ছিল F:\\basicswap\\.venv\\Lib\\site-packages\\basicswap\\bin\\run.py। site-packages সম্পাদনা স্থানীয় প্যাচ, upstream সমাধান নয়। আপগ্রেডে এটি মুছে যেতে পারে এবং Windows-এর অন্য অসামঞ্জস্য থাকতে পারে। অন্য সংস্করণে ব্যবহারের আগে upstream সমাধান দেখুন।",
+      bsP17: "প্রক্রিয়া চালু রেখে পরীক্ষায় <a href=\"http://127.0.0.1:12700\">http://127.0.0.1:12700</a> স্থানীয় ইন্টারফেস খোলা হয়েছিল। এই loopback ঠিকানা শুধু ওই কম্পিউটারে কাজ করে। ফল বুঝে সুরক্ষিত না করলে bind address বদলাবেন না বা ইন্টারফেস নেটওয়ার্কে প্রকাশ করবেন না।",
+      bsP18: "ইন্টারফেসে অর্ডার বুক, Smart Buy, ওয়ালেট, অফার তৈরি ও পরিচালনা, বিড অনুরোধ, সোয়াপের অবস্থা ও সেটিং ছিল। রিলিজভেদে নাম ও ফিচার বদলাতে পারে।",
+      bsP19: "পরীক্ষায় নেটিভ Windows-এ চালু, নির্ভরতা কম্পাইল, Monero ও Particl ওয়ালেট শুরু, রিমোট Monero RPC সংযোগ, স্থানীয় SIGHUP সামঞ্জস্য-প্যাচ এবং ব্রাউজার ইন্টারফেসের কথা জানানো হয়েছে। সম্পূর্ণ নেটওয়ার্ক সিঙ্ক যাচাই করা হয়নি।",
+      bsP20: "নিচের বিষয়গুলো যাচাই করা হয়নি:",
+      bsUnverified1: "USDT থেকে XMR ট্রেড সমর্থন",
+      bsUnverified2: "সফল অ্যাটমিক সোয়াপ",
+      bsUnverified3: "দীর্ঘমেয়াদি Windows স্থিতিশীলতা",
+      bsUnverified4: "সম্পূর্ণ নেটওয়ার্ক সিঙ্ক",
+      bsP21: "ইন্টারফেস চালু, ওয়ালেট তৈরি বা RPC উত্তর পাওয়াকে ট্রেড নিরাপদ বা কার্যকর হওয়ার প্রমাণ ভাববেন না। সফটওয়্যারের সত্যতা, বর্তমান নেটওয়ার্ক অবস্থা, ওয়ালেট পুনরুদ্ধার ও নির্দিষ্ট ট্রেড স্বাধীনভাবে যাচাই না করে অর্থ জমা দেবেন না। প্রযোজ্য আইন মেনে চলুন।",
+      bsP22: "এই পরীক্ষায় Windows 10-এ Linux, WSL বা Docker ছাড়া BasicSwap 0.19.5 ইনস্টলেশনের কথা নথিভুক্ত হয়েছে। ডেভেলপাররা নেটিভ Windows ব্যবহার নিরুৎসাহিত করেছেন, সিগন্যাল সমাধানটি স্থানীয় ছিল এবং বাস্তব ট্রেডিং যাচাই হয়নি। এটিকে ঐতিহাসিক সেটআপ প্রতিবেদন হিসেবে দেখুন এবং সিস্টেম বা ওয়ালেট বদলানোর আগে বর্তমান অফিসিয়াল নথি পড়ুন।",
+      torSub1: "টর কী পারে, কী পারে না",
+      torSub2: "নিরাপদে ইনস্টল ও ব্যবহার শুরু",
+      torSub3: "গোপনীয়তা রক্ষার অভ্যাস",
+      onionSub1: "অনিয়ন ঠিকানা কীভাবে কাজ করে",
+      onionSub2: "ঠিকানা খুঁজে যাচাই করুন",
+      onionSub3: "সাধারণ বিপদের লক্ষণ চিনুন",
+      moneroSub1: "গোপনীয়তা ও পাবলিক ব্লকচেইন",
+      moneroSub2: "ওয়ালেট ও পুনরুদ্ধার বাক্য সুরক্ষিত রাখুন",
+      moneroSub3: "লেনদেন যাচাই ও ঝুঁকি নিয়ন্ত্রণ",
+      chatSub1: "পাবলিক, ব্যক্তিগত ও এনক্রিপ্টেড যোগাযোগ এক নয়",
+      chatSub2: "ব্যক্তি ও ডিভাইস যাচাই করুন",
+      chatSub3: "সতর্কভাবে যোগাযোগ করুন",
+      chapter5: "অধ্যায় ০৫",
+      pgpIntro: "৫.১ পিজিপি পরিচিতি",
+      pgpKeys: "৫.২ পাবলিক ও প্রাইভেট কী বোঝা",
+      pgpSoftware: "৫.৩ পিজিপি সফটওয়্যার নির্বাচন ও ইনস্টল",
+      pgpGenerate: "৫.৪ কী-পেয়ার তৈরি",
+      pgpPublic: "৫.৫ পাবলিক কী-এর বিন্যাস",
+      pgpPrivate: "৫.৬ প্রাইভেট কী-এর বিন্যাস",
+      pgpFingerprint: "৫.৭ ফিঙ্গারপ্রিন্ট ও পরিচয় যাচাই",
+      pgpEncrypt: "৫.৮ এনক্রিপ্ট করা যোগাযোগ যেভাবে কাজ করে",
+      pgpDecrypt: "৫.৯ এনক্রিপ্ট করা বার্তা ডিক্রিপ্ট",
+      pgpChallenge: "৫.১০ চ্যালেঞ্জ-রেসপন্স পরিচয় যাচাই",
+      pgpSignatures: "৫.১১ ডিজিটাল স্বাক্ষর",
+      pgpPractices: "৫.১২ জরুরি নিরাপত্তা অভ্যাস",
+      pgpConclusion: "৫.১৩ উপসংহার",
+      chapter6: "অধ্যায় ০৬",
+      bsIntro: "৬.১ ভূমিকা",
+      bsEnvironment: "৬.২ প্রয়োজনীয় প্রযুক্তি ও পরীক্ষিত পরিবেশ",
+      bsDownload: "৬.৩ সোর্স কোড ডাউনলোড",
+      bsVenv: "৬.৪ পাইথন পরিবেশ তৈরি",
+      bsBuild: "৬.৫ সি++ বিল্ড টুলস ইনস্টল",
+      bsArchitecture: "৬.৬ এক নজরে আর্কিটেকচার",
+      bsWallets: "৬.৭ ওয়ালেট প্রস্তুত",
+      bsNode: "৬.৮ রিমোট মনিরো নোড কনফিগার",
+      bsWindows: "৬.৯ উইন্ডোজ সিগন্যাল সামঞ্জস্য",
+      bsStart: "৬.১০ লোকাল ইন্টারফেস চালু",
+      bsResults: "৬.১১ পরীক্ষার ফল ও অযাচাইকৃত বিষয়",
+      bsConclusion: "৬.১২ উপসংহার",
+      chapter7: "অধ্যায় ০৭",
+      bsUseHeading: "ওয়ালেট ও অ্যাটমিক সোয়াপের জন্য বেসিকসোয়াপ ব্যবহার",
+      bsUseIntro: "৭.১ ভূমিকা",
+      bsUseP1: "BasicSwap DEX এমনভাবে তৈরি, যাতে ব্যবহারকারীরা কেন্দ্রীয় এক্সচেঞ্জে সম্পদ জমা না রেখেই অ্যাটমিক সোয়াপের মাধ্যমে সমর্থিত ক্রিপ্টোকারেন্সি সরাসরি বিনিময় করতে পারেন। এটি ব্যবহারকারীর কম্পিউটারে চলে এবং ওয়ালেট, অফার ও পিয়ার-টু-পিয়ার লেনদেনের জন্য স্থানীয় ইন্টারফেস দেয়। তবুও ওয়ালেটের নিরাপত্তা, সফটওয়্যারের সত্যতা, লেনদেনের শর্ত ও অপর পক্ষের ঝুঁকি যাচাই করা দরকার। বিকেন্দ্রীকরণ পরিচয় গোপন বা ক্ষতি ঠেকানোর নিশ্চয়তা দেয় না।",
+      bsUseP2: "এই অধ্যায়ে Litecoin ওয়ালেট নিয়ে একটি ব্যবহারিক পরীক্ষা নথিভুক্ত করা হয়েছে। পরিমাণ, অফার, ফি ও ইন্টারফেসের নামগুলো সেই পরীক্ষার ঐতিহাসিক পর্যবেক্ষণ, বর্তমান মূল্য বা সুপারিশ নয়। উইন্ডোজে ইনস্টলেশনের প্রসঙ্গ অধ্যায় ৬-এ আছে। LTC থেকে XMR-এ সম্পূর্ণ অ্যাটমিক সোয়াপ পরীক্ষা করা হয়নি।",
+      bsUseAccess: "৭.২ বেসিকসোয়াপে প্রবেশ",
+      bsUseAccessP: "BasicSwap চালু থাকলে ব্রাউজারে http://127.0.0.1:12700 খুলুন। এই লোকাল ঠিকানাটি একই কম্পিউটারে চলা অ্যাপ্লিকেশনে নিয়ে যায়। পরীক্ষার ইন্টারফেসে অর্ডার বুক, Smart Buy, ওয়ালেট, অফার তৈরি ও পরিচালনা, বিড অনুরোধ, সক্রিয় সোয়াপ এবং নেটওয়ার্ক সেটিংস ছিল। সংস্করণভেদে ফিচার আলাদা হতে পারে।",
+      bsUseNetwork: "৭.৩ যোগাযোগ নেটওয়ার্ক বোঝা",
+      bsUseNetworkP1: "BasicSwap অফার ছড়াতে ও বিনিময়ের সমন্বয় করতে মেসেজিং নেটওয়ার্ক ব্যবহার করে। পরীক্ষায় Nostr একটি নেটওয়ার্ক বিকল্প ছিল। সেটি চালু করতে Settings খুলে Networks নির্বাচন, Add Nostr চাপা, পরিবর্তন প্রয়োগ, BasicSwap পুনরায় চালু এবং নেটওয়ার্কের Active অবস্থা যাচাই করা হয়েছিল।",
+      bsUseNetworkP2: "প্রাপ্ত বার্তার কাউন্টার নেটওয়ার্ক বার্তা গোনে, উপলভ্য ট্রেড অফার নয়। Nostr রিলেতে সরাসরি যুক্ত হলে রিলে পরিচালকের কাছে ব্যবহারকারীর IP ঠিকানা প্রকাশ পেতে পারে। BasicSwap-এর Tor বিকল্প নেটওয়ার্ক-স্তরের কিছু তথ্য ফাঁস কমাতে পারে, তবে পরিচয় গোপনের নিশ্চয়তা দেয় না। বর্তমান নেটওয়ার্ক বিকল্প ও গোপনীয়তার আচরণ অফিসিয়াল নথিতে যাচাই করুন।",
+      bsUseSync: "৭.৪ ওয়ালেট সিঙ্ক্রোনাইজেশন বোঝা",
+      asset: "ক্রিপ্টোকারেন্সি",
+      walletConfig: "ব্যবহৃত কনফিগারেশন",
+      electrumWallet: "Electrum ব্যবহারকারী লাইট ওয়ালেট",
+      fullNode: "ফুল নোড",
+      bsUseSyncP: "লাইট ওয়ালেট বাইরের সার্ভারের ওপর নির্ভর করে এবং পুরো ব্লকচেইন ডাউনলোড করে না। এতে সার্ভারের প্রাপ্যতা ও গোপনীয়তার কিছু বিনিময়-ঝুঁকি থাকে। ফুল নোড ব্লকচেইন ডাউনলোড ও যাচাই করে, যার জন্য বেশি স্টোরেজ ও সময় লাগে। লেনদেনের আগে সংশ্লিষ্ট ওয়ালেট সিঙ্ক হয়েছে কি না দেখুন। পরীক্ষায় Monero সিঙ্ক হয়েছে বলা হলেও পুরো নেটওয়ার্কের সম্পূর্ণ সিঙ্ক যাচাই করা হয়নি।",
+      bsUseDeposit: "৭.৫ ক্রিপ্টোকারেন্সি জমা পরীক্ষা",
+      bsUseDepositP: "বড় অঙ্ক পাঠানোর আগে ছোট পরীক্ষামূলক লেনদেনে দেখা যায় প্রাপক ওয়ালেট অর্থ গ্রহণ করছে কি না। পরীক্ষায় Binance-এ ২০ USDT থেকে Litecoin কেনা হয়েছিল, যার পরিমাণ ছিল আনুমানিক ০.৫৬৪৬৪৬৮৭ LTC। ০.০০০১ LTC ফিসহ ০.০০২ LTC উত্তোলনে স্থানীয় BasicSwap ওয়ালেটে ০.০০১৯ LTC পাঠানো হয়। নিশ্চিতকরণের আগে অর্থ pending দেখায়, পরে ব্যবহারযোগ্য ব্যালেন্সে আসে।",
+      bsDeposit1: "BasicSwap-এ Litecoin ওয়ালেট খুলে জমার অংশটি খুঁজুন।",
+      bsDeposit2: "দেখানো Litecoin ঠিকানাটি কপি করুন।",
+      bsDeposit3: "প্রেরক ওয়ালেটে Litecoin এবং নেটিভ LTC নেটওয়ার্ক নির্বাচন করুন।",
+      bsDeposit4: "BasicSwap স্ক্রিনের সঙ্গে মিলিয়ে সম্পূর্ণ গন্তব্য ঠিকানা যাচাই করুন।",
+      bsDeposit5: "ছোট পরীক্ষামূলক পরিমাণ লিখে ফি ও নেটওয়ার্ক পর্যালোচনা করুন।",
+      bsDeposit6: "লেনদেন নিশ্চিত করে ব্লকচেইন নিশ্চিতকরণের জন্য অপেক্ষা করুন।",
+      bsDeposit7: "আরও অর্থ পাঠানোর আগে প্রাপক ওয়ালেটের অবস্থা দেখুন।",
+      bsUseDepositCaution: "দুই পাশেই সম্পদ ও নেটওয়ার্ক যাচাই করুন। ছোট পরীক্ষা কিছু ঠিকানা ও নেটওয়ার্কজনিত ভুল কমায়, তবে পরবর্তী স্থানান্তর বা সেবা-প্রতিষ্ঠানের অর্থ জমা নিশ্চিত করে না।",
+      bsUseWithdraw: "৭.৬ BasicSwap থেকে উত্তোলন পরীক্ষা",
+      bsUseWithdrawP: "অর্থ গ্রহণ করতে পারা ওয়ালেট থেকে পাঠাতে পারার প্রমাণ নয়। পরীক্ষায় Binance-এর Litecoin জমার ঠিকানায় ফেরত উত্তোলন করা হয় এবং Subtract Fee চালু ছিল। উত্তোলনের আগে BasicSwap ওয়ালেটে ০.০০১৯০০০০ LTC ছিল। নথিভুক্ত ফি ০.০০০০০২৫০ LTC, এবং Binance ০.০০১৮৯৭৫০ LTC জমা শনাক্ত করে প্রক্রিয়াধীন দেখায়।",
+      bsUseTxid: "বহির্গামী লেনদেনে একটি TxID তৈরি হয়, যা সংশ্লিষ্ট ব্লকচেইনে লেনদেন খুঁজতে ব্যবহার করা যায়। পরীক্ষার নথিতে Binance জমাটি শনাক্ত হয়ে প্রক্রিয়াধীন ছিল। এক্সচেঞ্জ শেষ পর্যন্ত অর্থ জমা দিয়েছে, তা এতে প্রমাণিত হয় না।",
+      bsUseFees: "৭.৭ লেনদেন ফি বোঝা",
+      feeDescription: "বিবরণ",
+      amount: "পরিমাণ",
+      feeInitial: "প্রাথমিক পরীক্ষার পরিমাণ",
+      feeBinance: "Binance উত্তোলন ফি",
+      feeReceived: "BasicSwap-এ প্রাপ্ত",
+      feeBs: "BasicSwap উত্তোলন ফি",
+      feeReturn: "Binance-এ শনাক্ত ফেরত জমা",
+      recordedCosts: "নথিভুক্ত লেনদেন ফি",
+      bsUseFeesP: "নেটওয়ার্কের অবস্থা, লেনদেনের আকার ও সেবা-প্রতিষ্ঠানের নীতি অনুযায়ী ফি বদলায়। এই ঐতিহাসিক তুলনা বর্তমান খরচ অনুমান করে না এবং পরীক্ষায় উল্লেখ না থাকা খরচ অন্তর্ভুক্ত করে না।",
+      bsUseConfirm: "৭.৮ ব্লকচেইন নিশ্চিতকরণ বোঝা",
+      bsUseConfirmP: "লেনদেন তৈরি ও সম্প্রচার হওয়ার পর pending দেখা যেতে পারে, পরে কোনো ব্লকে যুক্ত হয়। প্রতিটি পরবর্তী ব্লক আরেকটি নিশ্চিতকরণ যোগ করে। প্রাপক সেবা নিজস্ব নিশ্চিতকরণ ও ঝুঁকির শর্ত পূরণ হলে জমা অর্থ দেয়। Litecoin-এ গড়ে প্রায় প্রতি ২.৫ মিনিটে ব্লক হয়, তবে প্রকৃত সময় বদলায়। ওয়ালেটে pending দেখা বা TxID পাওয়া মানেই প্রাপক সেবা অর্থ জমা দিয়েছে নয়।",
+      bsUseOrder: "৭.৯ বিকেন্দ্রীকৃত অর্ডার বুক বোঝা",
+      bsUseOrderP: "পরীক্ষার সময় চারটি অফার দেখা গিয়েছিল:",
+      youSend: "আপনি দেবেন",
+      youReceive: "আপনি পাবেন",
+      bsUseLiquidity: "এই ছোট নমুনা দেখায় যে বিকেন্দ্রীকৃত অর্ডার বুকে তারল্য সীমিত হতে পারে। অফারে সর্বনিম্ন পরিমাণ থাকতে পারে। তৃতীয় অফারটির জন্য কমপক্ষে ০.৭৫ XMR লাগত, যা পরীক্ষার বাজেটের বেশি ছিল। অফার পুরোনো হয়ে যেতে পারে, অদৃশ্য হতে পারে বা শর্ত বদলাতে পারে। গ্রহণের আগে সব শর্ত আবার যাচাই করুন।",
+      bsUseOffer: "৭.১০ নিজস্ব ট্রেড অফার তৈরি",
+      bsUseOfferP: "মিলছে এমন অফার না থাকলে BasicSwap-এ ব্যবহারকারী নিজস্ব অফার তৈরি করতে পারেন। পরীক্ষায় Create Single Offer-এর Trade, Terms ও Review ধাপ ছিল। প্রকাশের আগে মুদ্রার জোড়া, পরিমাণ, বিনিময় হার, মেয়াদ ও সব শর্ত যাচাই করুন। প্রকাশ করলেই অন্য পক্ষ গ্রহণ করবে, এমন নিশ্চয়তা নেই।",
+      bsUseExample: "ঐতিহাসিক শিক্ষামূলক উদাহরণ: পরীক্ষার সময় দেখানো হারে LTC দিয়ে প্রতি LTC-তে ০.০৫৫৮৮৬৯০০৮১৮ XMR পাওয়া। সোয়াপ ও নেটওয়ার্ক ফি বাদ ছিল। এটি বর্তমান হার, কোট বা আর্থিক সুপারিশ নয়। অফার মূল্যায়নের আগে একক ও ফি যাচাই করুন।",
+      bsUseAtomic: "৭.১১ অ্যাটমিক সোয়াপ বোঝা",
+      bsUseAtomicP: "অ্যাটমিক সোয়াপ ক্রিপ্টোগ্রাফিক প্রোটোকল ও ব্লকচেইন শর্ত ব্যবহার করে কেন্দ্রীয় হেফাজতকারী ছাড়া সমর্থিত নেটওয়ার্কগুলোর মধ্যে সম্পদ বিনিময়ের ব্যবস্থা করে। নির্ধারিত শর্তে বিনিময় সম্পন্ন হওয়া, অথবা নির্দিষ্ট টাইমলকের পরে পুনরুদ্ধারের পথ ব্যবহারের জন্য প্রোটোকল তৈরি। সোয়াপ সব সময় তাৎক্ষণিক নয়। নিশ্চিতকরণ, নেটওয়ার্ক বিলম্ব, সফটওয়্যারের আচরণ ও টাইমলক সম্পন্ন হতে প্রভাব ফেলে। অর্থ ব্যবহারের আগে পুনরুদ্ধার পদ্ধতি বুঝে নিন।",
+      bsUseTrouble: "৭.১২ সাধারণ ত্রুটি ও সমাধান",
+      bsDoubleSubmit: "ওয়ালেট ফর্মে দ্বিতীয় জমা প্রতিরোধ",
+      bsDoubleSubmitP: "উত্তোলন জমা দেওয়ার পর ওয়ালেট পেজ রিফ্রেশ করলে এই বার্তা আসতে পারে। আবার কিছু করার আগে ওয়ালেট পেজ খুলে লেনদেনের ইতিহাস দেখুন। প্রথম অনুরোধ গৃহীত হয়েছে কি না না জানা পর্যন্ত আবার জমা দেবেন না।",
+      bsUpdating: "Updating — অপেক্ষা করুন",
+      bsUpdatingP: "এর অর্থ BasicSwap ওয়ালেট তথ্য হালনাগাদ করছে। শুধু এই বার্তা দেখে প্রাথমিক ব্লকচেইন সিঙ্ক এখনও চলছে, তা নিশ্চিত হওয়া যায় না।",
+      bsDate: "ভুল লেনদেনের তারিখ — ১ জানুয়ারি, ১৯৭০",
+      bsDateP: "বৈধ ব্লকচেইন টাইমস্ট্যাম্প না পাওয়া বা প্রক্রিয়াকরণে সমস্যা হলে অনিশ্চিত লেনদেনে সাময়িকভাবে এই তারিখ দেখাতে পারে। সিদ্ধান্ত নেওয়ার আগে অবস্থা ও নিশ্চিতকরণের তথ্য যাচাই করুন।",
+      bsSsl: "SSL সার্টিফিকেট যাচাই ব্যর্থ",
+      bsSslP: "বাইরের মূল্য-তথ্য অনুরোধে সার্টিফিকেট যাচাই ব্যর্থ হতে পারে। এতে দেখানো মূল্য প্রভাবিত হতে পারে, তবে ব্লকচেইন লেনদেন অবশ্যই বন্ধ হবে এমন নয়। সমাধান হিসেবে সার্টিফিকেট যাচাই বন্ধ করবেন না। অফিসিয়াল সহায়তা থেকে অ্যাপ আপডেট ও সার্টিফিকেট কনফিগারেশন দেখুন।",
+      bsUsePrivacy: "৭.১৩ গোপনীয়তা ও নিরাপত্তা বিবেচনা",
+      bsUsePrivacyP: "BasicSwap কেন্দ্রীয় এক্সচেঞ্জের ওপর নির্ভরতা কমাতে পারে, কিন্তু পরিচয় গোপনের নিশ্চয়তা দেয় না। Litecoin লেনদেন প্রকাশ্য। কেন্দ্রীয় এক্সচেঞ্জ রেকর্ড রাখে এবং বাইরের ওয়ালেট সার্ভার ও মেসেজিং রিলে নেটওয়ার্ক মেটাডেটা দেখতে পারে। ওয়ালেট কী ও পুনরুদ্ধার বাক্যের নিরাপদ ব্যাকআপ রাখুন, কখনো কারও সঙ্গে শেয়ার করবেন না এবং প্রযোজ্য আইন মেনে চলুন।",
+      bsUseResults: "৭.১৪ ব্যবহারিক পরীক্ষার ফল",
+      bsUseResultsP: "পরীক্ষায় BasicSwap-এর লোকাল সার্ভার চালু, Nostr মেসেজিং সক্রিয়, অফার খুঁজে পাওয়া, Litecoin ওয়ালেট সিঙ্ক, BasicSwap-এ Litecoin জমা নিশ্চিত এবং Litecoin উত্তোলন সম্প্রচার করা হয়েছে বলে জানানো হয়। Binance ফেরত জমা শনাক্ত করে প্রক্রিয়াধীন দেখায়। Monero সিঙ্কের কথাও জানানো হয়, তবে পুরো নেটওয়ার্কের সম্পূর্ণ সিঙ্ক যাচাই করা হয়নি।",
+      bsNotTested: "LTC থেকে XMR অ্যাটমিক সোয়াপ পরীক্ষা করা হয়নি। অফার খুঁজে পাওয়া ও ওয়ালেট স্থানান্তর অ্যাটমিক সোয়াপ কাজ করে তার প্রমাণ নয়। সম্পূর্ণ সোয়াপ এবং পুনরুদ্ধার-পথ আলাদা পরীক্ষা।",
+      bsUseConclusion: "৭.১৫ উপসংহার",
+      bsUseConclusionP: "পরীক্ষায় লোকাল BasicSwap ওয়ালেট Litecoin গ্রহণ, ধরে রাখা ও পাঠাতে পেরেছে এবং সক্রিয় মেসেজিং নেটওয়ার্ক অফার খুঁজেছে। ফেরত জমা শুধু শনাক্ত হয়েছিল এবং নথিতে প্রক্রিয়াধীন ছিল। Litecoin থেকে Monero-তে সম্পূর্ণ অ্যাটমিক সোয়াপ, এর লেনদেন-ধাপ, খরচ, নিশ্চিতকরণ ও পুনরুদ্ধার ব্যবস্থা এখনও যাচাই করা হয়নি।",
+      routineBefore: "ডিভাইস ও অ্যাপ হালনাগাদ করুন। বিশ্বস্ত উৎসে প্রাপক বা ওয়েবসাইট যাচাই করুন। কোন তথ্য দরকার এবং তা প্রকাশ পেলে কী হতে পারে ভেবে নিন।",
+      routineDuring: "জরুরি অনুরোধে তাড়াহুড়ো করবেন না। URL ও ঠিকানা পরীক্ষা করুন। পাসওয়ার্ড, একবার ব্যবহারযোগ্য কোড বা পুনরুদ্ধার বাক্য দেবেন না। অর্থ বা গোপন তথ্য-সংক্রান্ত অস্বাভাবিক অনুরোধ আলাদা মাধ্যমে যাচাই করুন।",
+      routineAfter: "শেয়ার করা ডিভাইস থেকে সাইন আউট করুন, পুরোনো সংযুক্ত ডিভাইস সরান এবং রেকর্ড বা ব্যাকআপ নিরাপদে রাখুন। আপসের সন্দেহ হলে বিশ্বস্ত ডিভাইস থেকে পাসওয়ার্ড বদলান, সক্রিয় সেশন বাতিল করুন, অফিসিয়াল মাধ্যমে সেবার সঙ্গে যোগাযোগ করুন এবং ঘটনা লিখে রাখুন।",
+      pgpMotto: "আপনার পাবলিক কী শেয়ার করুন। প্রাইভেট কী সুরক্ষিত রাখুন। যোগাযোগে বিশ্বাস করার আগে পরিচয় যাচাই করুন।",
+      before: "আগে",
+      during: "চলাকালে",
+      after: "পরে",
+      termAnonymity: "পরিচয়-গোপনতা",
+      defAnonymity: "কোনো কাজকে নির্দিষ্ট ব্যক্তির সঙ্গে যুক্ত করা কঠিন হওয়া।",
+      termEncryption: "প্রান্ত-থেকে-প্রান্ত এনক্রিপশন",
+      defEncryption: "এমন সুরক্ষা, যাতে বার্তার বিষয়বস্তু কেবল যোগাযোগের দুই প্রান্তের ব্যবহারকারীরা পড়তে পারেন।",
+      termMetadata: "মেটাডেটা",
+      defMetadata: "যোগাযোগ সম্পর্কে তথ্য, যেমন অংশগ্রহণকারী, সময়, স্থায়িত্ব বা ডিভাইসের বিবরণ।",
+      termOnion: "অনিয়ন সেবা",
+      defOnion: "টর নেটওয়ার্কে .onion ঠিকানা ব্যবহার করে পাওয়া যায় এমন সেবা।",
+      termRecovery: "পুনরুদ্ধার বাক্য",
+      defRecovery: "ক্রিপ্টোকারেন্সি ওয়ালেটে প্রবেশাধিকার ফিরিয়ে আনতে পারে এমন শব্দের একটি ধারা।",
+      termThreat: "ঝুঁকি-পরিকল্পনা",
+      defThreat: "কী সুরক্ষিত রাখতে চান, কার কাছ থেকে এবং কেন, তার বাস্তবসম্মত বিবরণ।",
+      termTor: "টর",
+      defTor: "একটি নেটওয়ার্ক, যা একাধিক রিলের মাধ্যমে যোগাযোগ পাঠিয়ে সংযোগ অনুসরণ করা কঠিন করে।",
+      footer: "ব্যক্তিগত যোগাযোগ ও ডিজিটাল সম্পদের নিরাপত্তা · খসড়া সংস্করণ ১.০"
+    };
+    document.querySelectorAll("[data-i18n]").forEach((element) => englishText.set(element, element.innerHTML));
+    const setLanguage = (language) => {
+      const bengali = language === "bn";
+      document.documentElement.lang = language;
+      const jacket = document.getElementById("jacket");
+      jacket.src = `cover-${language}.jpg`;
+      jacket.alt = bengali ? "Book of Evil — পরশুরাম" : "Book of Evil — Parashurama";
+      document.getElementById("public-pdf").href = `book-of-evil-${language}.pdf`;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.innerHTML = bengali ? bengaliText[element.dataset.i18n] : englishText.get(element);
+      });
+      document.querySelectorAll("[data-language]").forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      });
+      document.querySelector(".toc").setAttribute("aria-label", bengali ? "বিষয়সূচি" : "Table of contents");
+      document.querySelector(".language-switch").setAttribute("aria-label", bengali ? "ভাষা" : "Language");
+      document.querySelector(".brand").setAttribute("aria-label", bengali ? "বইয়ের প্রচ্ছদে ফিরুন" : "Back to book cover");
+      document.title = bengali ? bengaliText.title : "Private Communication & Digital Asset Security";
+    };
+    document.querySelectorAll("[data-language]").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+    setLanguage("bn");
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+      progress.style.width = `${Math.min(100, Math.max(0, percent))}%`;
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    updateProgress();
+  </script>
+</body>
+</html>

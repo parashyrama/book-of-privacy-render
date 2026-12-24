@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172b27">
+  <title>Campaign Space · A Practical Handbook</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202d29;
+      --muted: #68736d;
+      --paper: #f8f7f2;
+      --white: #fffefa;
+      --forest: #23443b;
+      --forest-dark: #172b27;
+      --lime: #c9df85;
+      --line: #dedfd6;
+      --coral: #ad5947;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Aptos", "Segoe UI", Arial, sans-serif;
+      --measure: 710px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; font: 1rem/1.55 var(--sans); background: var(--paper); color: var(--ink); }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 10px 6vw; background: var(--forest-dark); color: var(--lime); }
+    header a { color: inherit; text-underline-offset: 4px; }
+    main { max-width: 60rem; margin: auto; padding: clamp(1rem, 5vw, 4rem); }
+    h1 { font: 500 clamp(2.3rem, 6vw, 4rem)/1.1 var(--serif); margin: .35em 0; }
+    .posters { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8rem), 1fr)); gap: 1rem; }
+    .posters figure { margin: 0; max-width: 11rem; }
+    .posters button {
+      display: block; width: 100%; padding: 5px; height: 100%; cursor: zoom-in;
+      background: var(--white); border: 1px solid var(--line); border-radius: .75rem;
+      color: var(--forest); text-align: left; font: 600 .86rem/1.35 var(--sans);
+      box-shadow: 0 3px 8px #172b270a;
+    }
+    .posters button:hover, .posters button:focus-visible {
+      outline: 2px solid var(--forest); outline-offset: 2px; box-shadow: 0 5px 16px #172b2720;
+    }
+    .posters span { display: block; padding: .6rem .35rem .4rem; }
+    dialog { width: min(92vw, 60rem); padding: 1rem; border: 0; border-radius: .7rem; background: var(--paper); color: var(--ink); }
+    dialog::backdrop { background: #091410dc; }
+    @media (max-width: 580px) { dialog footer { display: grid; grid-template-columns: 1fr 1fr; } dialog .campaign-action { justify-content: center; padding-inline: .4rem; font-size: .85rem; } }
+    dialog img { display: block; width: 100%; height: min(68vh, calc(100dvh - 15rem)); min-height: 9rem; object-fit: contain; }
+    dialog footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem; flex-wrap: wrap; margin-top: 1rem; }
+    dialog .campaign-action[href] { background: var(--forest); color: var(--white); }
+    dialog h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+    .posters img { display: block; width: 100%; height: 9rem; object-fit: contain; background: #efefe8; border-radius: .4rem; }
+    section { margin-top: 2rem; border-top: 1px solid var(--line); }
+    h2 { font: 600 1.5rem var(--serif); color: var(--forest); }
+    #copy-campaign-post { background: var(--forest); color: var(--white); }
+    .campaign-action:hover { text-decoration: underline; }
+    #campaign-post { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.75; margin: 0 0 1rem; }
+    .campaign-action { display: inline-flex; align-items: center; min-height: 2.75rem; box-sizing: border-box; padding: .45rem .95rem; font: inherit; font-weight: 600; background: transparent; color: inherit; border: 1px solid currentColor; border-radius: .4rem; text-decoration: none; cursor: pointer; }
+    #campaign-status { display: block; margin-top: .45rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a id="back" href="index.html" data-i18n="back">← Back to book</a>
+    <button class="campaign-action" id="language" type="button">বাংলা</button>
+  </header>
+  <main aria-labelledby="campaign-title">
+    <h1 id="campaign-title" data-i18n="campaignTitle">Campaign Space</h1>
+    <p data-i18n="campaignIntro">Copy the post, choose an image and download it. Paste the text into Facebook, attach your image and publish when ready.</p>
+    <section>
+        <h2 data-i18n="campaignPostLabel">Facebook post</h2>
+        <p id="campaign-post" lang="bn">📖 BOOK OF EVIL | পাঠচক্রে আমন্ত্রণ
+
+বাংলভূমি আন্দোলন, ব্যক্তিগত গোপনীয়তা ও নিরাপদ যোগাযোগ।
+
+ডিজিটাল যুগে কীভাবে নিজের পরিচয়, যোগাযোগ ও তথ্যের গোপনীয়তা রক্ষা করবেন? Book of Evil পড়ুন। ব্লকচেইন, ব্যক্তিগত যোগাযোগ ও ডিজিটাল নিরাপত্তার বাস্তব পদ্ধতিগুলো জানুন।
+
+🔐 বই পড়ুন, পরবর্তী অধ্যায় আনলক করুন এবং পাঠচক্রের সঙ্গে যুক্ত হন।
+
+📚 বইয়ের লিংক: https://parashyrama.github.io/bookofevil/
+
+💬 যোগাযোগের প্রাথমিক মাধ্যম Binance। বিস্তারিত নির্দেশনা বইয়ের ভেতরে রয়েছে।
+
+জ্ঞান অর্জন করুন। গোপনীয়তা বুঝুন। সংযোগ গড়ুন।</p>
+        <button type="button" class="campaign-action" id="copy-campaign-post" data-i18n="campaignCopy">Copy post</button>
+        <span id="campaign-status" role="status"></span>
+    </section>
+    <section aria-labelledby="gallery">
+      <h2 id="gallery" data-i18n="gallery">Gallery</h2>
+      <p data-i18n="hint">Select a picture to preview it and download the original.</p>
+      <div class="posters">
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Candlelit%20Saree%20Conversations.png" loading="lazy" alt="Candlelit Saree Conversations">
+            <span>Candlelit Saree Conversations</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Cozy%20Library%20Saree%20Gathering.png" loading="lazy" alt="Cozy Library Saree Gathering">
+            <span>Cozy Library Saree Gathering</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Cozy%20South%20Asian%20Library%20Gathering.png" loading="lazy" alt="Cozy South Asian Library Gathering">
+            <span>Cozy South Asian Library Gathering</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Cozy%20South%20Asian%20Study%20Gathering.png" loading="lazy" alt="Cozy South Asian Study Gathering">
+            <span>Cozy South Asian Study Gathering</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Fiery%20Temple%20Ruins%20and%20Glowing%20Ancient%20Book.png" loading="lazy" alt="Fiery Temple Ruins and Glowing Ancient Book">
+            <span>Fiery Temple Ruins and Glowing Ancient Book</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Golden%20Saree%20Study%20Circle.png" loading="lazy" alt="Golden Saree Study Circle">
+            <span>Golden Saree Study Circle</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Lotus%20Sunrise%20Reading%20Circle%20Poster.png" loading="lazy" alt="Lotus Sunrise Reading Circle Poster">
+            <span>Lotus Sunrise Reading Circle Poster</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Moonlit%20Lake%20with%20Crimson%20Saree%20and%20Lantern.png" loading="lazy" alt="Moonlit Lake with Crimson Saree and Lantern">
+            <span>Moonlit Lake with Crimson Saree and Lantern</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Moonlit%20Lakeside%20Book%20Reading.png" loading="lazy" alt="Moonlit Lakeside Book Reading">
+            <span>Moonlit Lakeside Book Reading</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Underground%20Hideout%20of%20Rebel%20Readers.png" loading="lazy" alt="Underground Hideout of Rebel Readers">
+            <span>Underground Hideout of Rebel Readers</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Warm%20Book%20Club%20with%20Book%20of%20Evil.png" loading="lazy" alt="Warm Book Club with Book of Evil">
+            <span>Warm Book Club with Book of Evil</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Warm%20Literary%20Gathering.png" loading="lazy" alt="Warm Literary Gathering">
+            <span>Warm Literary Gathering</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Warm%20Saree%20Reading%20Circle.png" loading="lazy" alt="Warm Saree Reading Circle">
+            <span>Warm Saree Reading Circle</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Warm%20Saree%20Study%20Circle.png" loading="lazy" alt="Warm Saree Study Circle">
+            <span>Warm Saree Study Circle</span>
+          </button>
+        </figure>
+        <figure>
+          <button type="button" aria-haspopup="dialog">
+            <img src="Gallary/Warrior%20Queen%20at%20Sunset.png" loading="lazy" alt="Warrior Queen at Sunset">
+            <span>Warrior Queen at Sunset</span>
+          </button>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <dialog id="preview" aria-labelledby="image-title">
+    <h2 id="image-title"></h2>
+    <img alt="">
+    <footer>
+      <button type="button" class="campaign-action" data-i18n="previous">Previous</button>
+      <button type="button" class="campaign-action" data-i18n="next">Next</button>
+      <a class="campaign-action" data-i18n="campaignDownload">Download original</a>
+      <button type="button" class="campaign-action" data-i18n="close" autofocus>Close</button>
+    </footer>
+  </dialog>
+  <script>
+    const preview = document.getElementById('preview');
+    const posters = [...document.querySelectorAll('.posters figure')];
+    let selectedIndex = 0;
+    function showPoster(index) {
+      selectedIndex = (index + posters.length) % posters.length;
+      const figure = posters[selectedIndex];
+      const image = figure.querySelector('img');
+      const download = preview.querySelector('a');
+      preview.querySelector('h2').textContent = (selectedIndex + 1) + ' / ' + posters.length + ' · ' + image.alt;
+      preview.querySelector('img').src = image.src;
+      preview.querySelector('img').alt = image.alt;
+      download.href = image.src;
+      download.download = decodeURIComponent(image.src.split('/').pop());
+      if (!preview.open) preview.showModal();
+    }
+    posters.forEach((figure, index) => {
+      figure.querySelector('button').onclick = () => showPoster(index);
+    });
+    preview.querySelector('[data-i18n="previous"]').onclick = () => showPoster(selectedIndex - 1);
+    preview.querySelector('[data-i18n="next"]').onclick = () => showPoster(selectedIndex + 1);
+    preview.querySelector('[data-i18n="close"]').onclick = () => preview.close();
+    preview.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') showPoster(selectedIndex - 1);
+      if (event.key === 'ArrowRight') showPoster(selectedIndex + 1);
+    });
+  </script>
+  <script>
+    if (location.protocol !== 'file:') document.getElementById('back').href = './';
+    const translations = {
+      campaignTitle: "ক্যাম্পেইন স্পেস",
+      campaignIntro: "লেখাটি কপি করুন। পছন্দের ছবিটি ডাউনলোড করুন। ফেসবুকে লেখাটি পেস্ট করে ছবিটি যুক্ত করুন এবং পোস্ট করুন।",
+      campaignDownload: "মূল ছবি ডাউনলোড করুন",
+      campaignPostLabel: "ফেসবুক পোস্ট",
+      campaignCopy: "পোস্ট কপি করুন",
+      gallery: "গ্যালারি",
+      hint: "বড় করে দেখতে ও মূল ছবিটি ডাউনলোড করতে একটি ছবি বেছে নিন।"
+      previous: "আগের ছবি",
+      next: "পরের ছবি",
+      close: "বন্ধ করুন",
+      back: "← বইয়ে ফিরুন"
+    };
+    const toggle = document.getElementById('language');
+    const labels = document.querySelectorAll('[data-i18n]');
+    for (const label of labels) label.dataset.english = label.textContent;
+    toggle.addEventListener('click', () => {
+      const bengali = document.documentElement.lang === 'en';
+      document.documentElement.lang = bengali ? 'bn' : 'en';
+      toggle.textContent = bengali ? 'English' : 'বাংলা';
+      for (const label of labels) {
+        label.textContent = bengali ? translations[label.dataset.i18n] : label.dataset.english;
+      }
+      document.getElementById('campaign-status').textContent = '';
+    });
+  </script>
+  <script>
+    document.getElementById('copy-campaign-post').addEventListener('click', async () => {
+      const post = document.getElementById('campaign-post');
+      const status = document.getElementById('campaign-status');
+      const bangla = document.documentElement.lang === 'bn';
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(post.textContent);
+        copied = true;
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(post);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        try { copied = document.execCommand('copy'); } catch {}
+        if (copied) selection.removeAllRanges();
+      }
+      status.textContent = copied
+        ? (bangla ? 'পোস্ট কপি হয়েছে।' : 'Post copied.')
+        : (bangla ? 'লেখাটি নির্বাচন করা হয়েছে। কপি করতে আপনার ডিভাইসের Copy অপশন ব্যবহার করুন।' : 'Post selected. Use your device’s Copy command.');
+    });
+  </script>
+</body>
+</html>
