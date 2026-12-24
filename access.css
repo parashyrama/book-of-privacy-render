@@ -172,3 +172,39 @@ summary { cursor: pointer; padding: 8px 0; }
 @media print {
   #gate, dialog, #endDemo { display: none !important; }
 }
+
+/* Reader redesign: Sepia theme, dark-theme tuning, drawer state without JS-only hiding */
+@media screen {
+  html[data-theme="sepia"] {
+    color-scheme: light;
+    --paper: #f5ecd9;
+    --white: #fbf5e7;
+    --ink: #33291f;
+    --muted: #6b5b49;
+    --line: #dfd0b4;
+    --coral: #8f4526;
+    --heading: #2c2419;
+    --subheading: #4a3a26;
+    --strong: #2c2419;
+    --link: #6b3f1d;
+    --wash: #efe3cb;
+    --code-bg: #efe3cb;
+    --toc-ink: #5d4d3a;
+    --accent: #8f4526;
+  }
+  html.dark {
+    --heading: #f6f3e8;
+    --subheading: #e6efe6;
+    --strong: #f6f3e8;
+    --link: #d7ecc9;
+    --code-bg: #1b2c27;
+    --toc-ink: #c0cbc3;
+  }
+  @media (min-width: 801px) { html.dark .toc { background: transparent; } }
+  html.dark .reader pre, html.dark .reader code { background: var(--code-bg); }
+  html.dark .reader pre code { background: none; }
+  html.dark .checklist, html.dark .routine section, html.dark .chapter-nav a, html.dark .reader table { background: var(--white); }
+  html.dark .reader-settings-panel { background: var(--white); }
+  .dark .tools .reader-settings-panel button { color: var(--ink); }
+  .dark .tools .reader-settings-panel button[aria-pressed="true"] { background: var(--lime); border-color: var(--lime); color: #172b27; }
+}
