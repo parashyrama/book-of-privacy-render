@@ -143,6 +143,34 @@ class Wallet:
                          subaddr_indices=[row["minor"]], pool=True, **{"in": True})
 
 
+def local_view_wallet():
+    """True when render_start.py runs a view-only wallet on this instance (ephemeral disk)."""
+    return env_flag("WALLET_RPC_LOCAL_VIEW")
+
+
+def subaddress_taken(store, account, minor, address):
+    """True if an invoice already uses this subaddress (Turso/SQLite). Unknown stores: False."""
+    sql = "SELECT id FROM invoices WHERE (account = ? AND minor = ?) OR address = ? LIMIT 1"
+    if hasattr(store, "query"):
+        return bool(store.query(sql, account, minor, address))
+    if hasattr(store, "connect") and hasattr(store, "database"):
+        with closing(store.connect()) as db:
+            return db.execute(sql, (account, minor, address)).fetchone() is not None
+    return False
+
+
+def allocate_fresh(wallet, store):
+    """Allocate a subaddress that no stored invoice uses.
+
+    The local view-only wallet is rebuilt from keys after every Render restart, so its
+    next create_address can repeat indices already stored in Turso. Skip those."""
+    for _ in range(10000):
+        address, account, minor = wallet.allocate()
+        if not local_view_wallet() or not subaddress_taken(store, account, minor, address):
+            return address, account, minor
+    raise Offline("Could not allocate an unused subaddress.")
+
+
 def progress(row, transfers):
     # Count a transaction once, even while it moves from pool to blockchain.
     seen = set()
@@ -674,12 +702,24 @@ def create_app(private=PRIVATE, wallet=None, enabled=False, client=None, store=N
             if row is None:
                 if not enabled or not wallet or not content_ready():
                     raise Offline
-                address, account, minor = wallet.allocate()
-                invoice_id = secrets.token_hex(16)
-                new = dict(id=invoice_id, owner=session["owner"], address=address, account=account,
-                           minor=minor, amount=PRICE, created=int(time.time()))
-                stored = store.insert(tx, new)
-                row = stored if isinstance(store, (SheetStore, TursoStore)) else store.by_owner(tx, session["owner"])
+                row = None
+                for _ in range(10000):
+                    address, account, minor = allocate_fresh(wallet, store)
+                    invoice_id = secrets.token_hex(16)
+                    new = dict(id=invoice_id, owner=session["owner"], address=address, account=account,
+                               minor=minor, amount=PRICE, created=int(time.time()))
+                    try:
+                        stored = store.insert(tx, new)
+                    except sqlite3.IntegrityError:
+                        # Subaddress already stored (local view wallet rebuilt after a restart).
+                        if local_view_wallet() and store.by_owner(tx, session["owner"]) is None:
+                            continue
+                        raise
+                    row = stored if isinstance(store, (SheetStore, TursoStore)) else store.by_owner(tx, session["owner"])
+                    if (row is None and local_view_wallet() and isinstance(store, TursoStore)
+                            and subaddress_taken(store, account, minor, address)):
+                        continue  # INSERT OR IGNORE skipped a subaddress another invoice already uses.
+                    break
                 if row is None or row["owner"] != session["owner"]:
                     raise Offline
             return jsonify(id=row["id"], address=row["address"], amount=row["amount"],

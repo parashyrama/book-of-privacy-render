@@ -5,8 +5,8 @@ services:
     plan: free
     branch: main
     autoDeployTrigger: commit
-    buildCommand: pip install -r "payment/requirements.txt"
-    startCommand: python payment/server.py --reader --no-browser
+    buildCommand: pip install -r "payment/requirements.txt" && python payment/fetch_monero_wallet_rpc.py
+    startCommand: python payment/render_start.py --reader --no-browser
     healthCheckPath: /healthz
     envVars:
       - key: PYTHON_VERSION
