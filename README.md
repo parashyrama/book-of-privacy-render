@@ -1,5 +1,10 @@
 # Book of Privacy
 
+## Live Website (Render)
+
+- **Book:** https://book-of-privacy-render.onrender.com/
+- **Campaign page:** https://book-of-privacy-render.onrender.com/campaign.html
+
 ## Local reader for Windows
 
 Use Python 3.10 or newer. Keep both chapter-8-en.html and chapter-8-bn.html in _private. In CMD from this directory run:
