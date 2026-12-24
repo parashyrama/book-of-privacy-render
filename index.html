@@ -1378,7 +1378,7 @@ basicswap-prepare --help</code></pre>
     const links = [...toc.querySelectorAll('a[href^="#"]')];
     const sections = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
     function markActive() {
-      const offset = (document.querySelector('.masthead')?.offsetHeight || 64) + 40;
+      const offset = (document.querySelector('.masthead')?.offsetHeight || 64) + 90;
       let current = -1;
       sections.forEach((section, index) => {
         if (section && section.getBoundingClientRect().top <= offset) current = index;
