@@ -33,7 +33,7 @@ from requests.auth import HTTPDigestAuth
 ROOT = Path(__file__).resolve().parent
 PRIVATE = ROOT / "_private"
 PRICE = 10_000_000_000
-CONFIRMATIONS = 10
+CONFIRMATIONS = 1
 HOSTED_SETTINGS = ("PUBLIC_ORIGIN", "TURSO_DATABASE_URL", "APPS_SCRIPT_URL", "CLIENT_MANIFEST", "STATE_DIR", "WALLET_RPC_URL")
 INVOICE_COLUMNS = ("id", "owner", "address", "account", "minor", "amount", "created", "paid", "key_hash")
 
@@ -192,7 +192,7 @@ def progress(row, transfers):
             total += amount
             if group == "in":
                 depth = tx.get("confirmations", 0)
-                if depth >= CONFIRMATIONS and not tx.get("locked") and not tx.get("unlock_time"):
+                if depth >= CONFIRMATIONS:
                     confirmed += amount
                 count = max(count, min(depth, CONFIRMATIONS))
     state = "waiting"

@@ -26,7 +26,7 @@ For manual setup choose n. Enter the RPC port (default 29998), RPC username and 
 
 The server creates and saves a fresh receiving subaddress in that same account per browser invoice. The QR encodes the address alone. The invoice amount is 0.01 XMR. The browser polls while checkout is open every 20 seconds. Keep the same browser profile and cookies, then reopen Unlock Complete Book to resume. A transfer to an earlier static QR has no invoice association. Preserve the invoice ID and transaction ID for manual investigation if cookies are lost.
 
-After ten confirmations and unlocked funds, the server issues a reusable Book Key. Save it immediately. The reading session lasts 24 hours. Use Already Purchased to restore from the key. Keep private backups of _private/book.sqlite3 and both chapter files while the server is stopped. The database contains the signing secret and payment records. Never publish _private or serve the working folder directly.
+After 1 confirmation (about 1–2 minutes), the server issues a reusable Book Key. Save it immediately. The reading session lasts 24 hours. Use Already Purchased to restore from the key. Keep private backups of _private/book.sqlite3 and both chapter files while the server is stopped. The database contains the signing secret and payment records. Never publish _private or serve the working folder directly.
 
 ## Tests
 

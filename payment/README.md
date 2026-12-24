@@ -30,7 +30,7 @@ start-payment.bat setup
 
 Setup checks the receiving address through loopback wallet RPC. Type ENABLE only when ready to create real invoices. BasicSwapFresh uses port 29998 and reads the login at startup. Manual setup stores RPC credentials in wallet.json. Keep all private settings, wallet files and SQLite backups outside Git. Never expose wallet RPC to the internet.
 
-Invoices request 0.01 XMR, use a fresh subaddress and require ten confirmations and unlocked funds. Status checks run every twenty seconds while checkout is open. The QR encodes the address alone. Keep the original browser cookies until the key is saved. The original invoice owner can repeat a claim. Save the key before signing out.
+Invoices request 0.01 XMR, use a fresh subaddress and require 1 confirmation (about 1–2 minutes). Status checks run every twenty seconds while checkout is open. The QR encodes the address alone. Keep the original browser cookies until the key is saved. The original invoice owner can repeat a claim. Save the key before signing out.
 
 ## Integrate a client
 

@@ -99,6 +99,23 @@ class CheckoutTest(unittest.TestCase):
         self.get("/")
         self.assertEqual(self.post("invoices").status_code, 503)
 
+    def test_unlocks_at_first_confirmation_while_spend_locked(self):
+        invoice_id = self.post("invoices").json["id"]
+        path = f"/api/invoices/{invoice_id}/status"
+        tx = dict(txid="c"*64, amount=PRICE, subaddr_index=dict(major=0, minor=2),
+                  address=self.address, confirmations=0, locked=True)
+        self.transfers["in"] = [tx]
+        detected = self.get(path).json
+        self.assertEqual(detected["stage"], "detected")
+        self.assertEqual(detected["required"], 1)
+        self.assertEqual(self.post("access/claim", id=invoice_id).status_code, 409)
+        self.transfers["in"] = [dict(tx, confirmations=1)]
+        confirmed = self.get(path).json
+        self.assertEqual(confirmed["stage"], "confirmed")
+        self.assertEqual(confirmed["required"], 1)
+        key = self.post("access/claim", id=invoice_id).json["key"]
+        self.assertTrue(key.startswith("BOOK-"))
+
     def test_payment_recovery_and_claim(self):
         invoice = self.post("invoices", amount=1).json
         self.assertEqual(invoice["amount"], PRICE)
@@ -116,9 +133,14 @@ class CheckoutTest(unittest.TestCase):
                        dict(subaddr_index=dict(major=0, minor=3))):
             self.transfers["in"] = [dict(tx, **change)]
             self.assertEqual(self.get(path).json["stage"], "waiting")
-        for change in (dict(locked=True), dict(confirmations=1)):
-            self.transfers["in"] = [dict(tx, **change)]
-            self.assertEqual(self.get(path).json["stage"], "confirming")
+        # Chapter 8 unlocks at the first confirmation, even while the funds are still spend-locked.
+        self.transfers["in"] = [dict(tx, confirmations=0)]
+        detected = self.get(path).json
+        self.assertEqual(detected["stage"], "detected")
+        self.assertEqual(detected["required"], 1)
+        self.assertEqual(self.post("access/claim", id=invoice_id).status_code, 409)
+        # Reset so the later partial-payment checks start from an unpaid invoice.
+        self.transfers.clear()
         half = dict(tx, amount=PRICE//2)
         self.transfers["in"] = [half, half]
         self.assertEqual(self.get(path).json["stage"], "insufficient")
@@ -657,11 +679,12 @@ class TursoTest(unittest.TestCase):
         self.assertEqual(post("access/claim", id=invoice_id).status_code, 409)
         self.assertEqual(client.get(f"/api/invoices/{invoice_id}/qr", base_url=PUBLIC).status_code, 200)
 
+        self.assertEqual(CONFIRMATIONS, 1)
         tx = dict(txid="a" * 64, amount=PRICE, subaddr_index=dict(major=0, minor=2),
-                  address=self.address, confirmations=CONFIRMATIONS - 1)
+                  address=self.address, confirmations=0)
         self.transfers["in"] = [tx]
-        self.assertEqual(client.get(status, base_url=PUBLIC).json["stage"], "confirming")
-        self.transfers["in"] = [dict(tx, confirmations=CONFIRMATIONS)]
+        self.assertEqual(client.get(status, base_url=PUBLIC).json["stage"], "detected")
+        self.transfers["in"] = [dict(tx, confirmations=CONFIRMATIONS, locked=True)]
         self.assertEqual(client.get(status, base_url=PUBLIC).json["stage"], "confirmed")
         self.assertEqual(self.turso.invoices()[0]["paid"] > 0, True)
         self.assertEqual(client.get(status, base_url=PUBLIC).json, {"stage": "confirmed"})

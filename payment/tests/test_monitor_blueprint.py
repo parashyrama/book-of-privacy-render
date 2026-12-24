@@ -110,7 +110,7 @@ def wallet():
     confirming_tx = {
         "txid": "a" * 64,
         "amount": 10_000_000_000,
-        "confirmations": 3,
+        "confirmations": 0,
         "address": address,
         "subaddr_index": {"major": 0, "minor": 2},
         "locked": True,

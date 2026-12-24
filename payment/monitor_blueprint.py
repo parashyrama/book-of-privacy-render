@@ -24,7 +24,7 @@ import requests
 from flask import Blueprint, jsonify, request
 
 ATOMIC_PER_XMR = 1_000_000_000_000
-REQUIRED_CONFIRMATIONS = 10
+REQUIRED_CONFIRMATIONS = 1
 RECENT_LIMIT = 25
 TUNNEL_TIMEOUT = (2.0, 2.0)  # connect, read — total budget <= 4s
 MONITOR_INFO = b"monitor-status-v1"
@@ -204,7 +204,7 @@ def _progress_from_transfers(row: dict[str, Any], transfers: dict[str, Any]) -> 
                     depth = int(depth)
                 except (TypeError, ValueError):
                     depth = 0
-                if depth >= REQUIRED_CONFIRMATIONS and not tx.get("locked") and not tx.get("unlock_time"):
+                if depth >= REQUIRED_CONFIRMATIONS:
                     confirmed += amount
                 count = max(count, min(depth, REQUIRED_CONFIRMATIONS))
     stage = "waiting"

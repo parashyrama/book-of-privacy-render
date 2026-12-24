@@ -140,8 +140,8 @@ function paymentClient({ renderPrices = () => {}, refreshPrices = () => {},
           const labels = {
             waiting: 'Waiting for payment',
             insufficient: 'Received ' + format(state.received) + ' XMR. The amount above is the remaining balance. Check pending transfers before paying more.',
-            detected: 'Payment detected. Waiting for confirmations.',
-            confirming: 'Confirming payment · ' + state.count + ' of ' + state.required + ' · Waiting for unlocked funds'
+            detected: tr('Payment detected! Waiting for the first confirmation (usually 1–2 minutes) — Chapter 8 will unlock automatically.', 'পেমেন্ট পাওয়া গেছে! প্রথম কনফার্মেশনের জন্য অপেক্ষা করা হচ্ছে (সাধারণত ১–২ মিনিট) — অধ্যায় ৮ স্বয়ংক্রিয়ভাবে আনলক হবে।'),
+            confirming: tr('Confirming payment · ' + state.count + ' of ' + state.required + ' confirmation · Chapter 8 will unlock automatically.', 'পেমেন্ট নিশ্চিত হচ্ছে · ' + state.required + 'টির মধ্যে ' + state.count + 'টি কনফার্মেশন · অধ্যায় ৮ স্বয়ংক্রিয়ভাবে আনলক হবে।')
           };
           byId('stage').textContent = labels[state.stage];
         } catch {
