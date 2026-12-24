@@ -573,7 +573,7 @@ In an observed swap of 0.145 LTC for 0.0155 XMR, in which the local BasicSwap in
 4. The counterparty claimed the Litecoin on-chain. This claim revealed the cryptographic secret needed to spend the Monero lock. BasicSwap showed **Script coin lock released** and then **Script tx redeemed**.
 5. BasicSwap waited for 10 Monero confirmations, about 20 minutes on its own, before it could spend the Monero lock. After those confirmations, it broadcasts the sweep transaction that moves the Monero into the local BasicSwap Monero wallet.
 
-Once a bid is accepted, BasicSwap handles these stages automatically. No manual button click or command is needed to claim the Monero, as long as BasicSwap keeps running and its wallets stay connected. The observed swap had not yet finished its 10-confirmation wait when this section was written, so the final sweep and the resulting wallet balance were not yet recorded here.
+Once a bid is accepted, BasicSwap handles these stages automatically. No manual button click or command is needed to claim the Monero, as long as BasicSwap keeps running and its wallets stay connected. In the observed swap, the sweep happened automatically after the 10 Monero confirmations. About 0.01547 XMR then appeared in the local BasicSwap Monero wallet as pending, while it received its own confirmations. No button was pressed and no command was run to claim it.
 
 ### 7.15 Operational safety, sleep, disconnects, and recovery
 
@@ -585,7 +585,27 @@ Do not unplug a USB data drive abruptly while BasicSwap is running. Interrupting
 
 The lock timeout is a recovery path. With a 24-hour lock window, if the counterparty never completes the swap before the timeout expires, BasicSwap can broadcast the Litecoin refund transaction once it is online again, returning the Litecoin minus minor network fees. A brief interruption is usually recoverable. The serious risk is staying offline past the full lock timeout window. Check the swap status after any interruption instead of assuming that a refund has already happened.
 
-### 7.16 Common errors and troubleshooting
+### 7.16 Can atomic swaps be a business?
+
+Some people use BasicSwap to earn money by acting as a market maker. A market maker offers to trade with anyone, and earns a small difference between the price at which it buys and the price at which it sells. This difference is called the spread.
+
+In practice, a market maker:
+
+- runs BasicSwap all day and night on a computer that stays on and online;
+- posts offers with a spread, often about 1 to 5 percent;
+- turns on auto-accept, so swaps start without someone waiting at the keyboard;
+- serves buyers who are willing to wait 30 to 60 minutes, and to pay a spread, for a private swap that does not hand their coins to a centralized exchange. This is especially common for Monero.
+
+There are real limits and risks:
+
+- **Less trading volume.** Fewer people trade on BasicSwap than on large centralized exchanges. A very large amount of money can sit unused.
+- **Locked funds.** During the 30 to 60 minutes of confirmations, the coins in a swap are locked and cannot be used for another trade.
+- **Price changes.** Coin prices can move while funds are locked or waiting. If the market maker does not hedge or rebalance, meaning adjust holdings to reduce price risk, these price swings can be larger than the spread earned.
+- **Laws and rules.** Local laws and compliance rules apply to running this kind of business. Check them before starting.
+
+A regular merchant is different. A merchant accepts Monero directly from customers at checkout. The merchant only uses atomic swaps behind the scenes if they later want to change one coin into another privately.
+
+### 7.17 Common errors and troubleshooting
 
 #### Prevented double submit for form wallet
 
@@ -603,19 +623,19 @@ An unconfirmed transaction may temporarily show this date if a valid blockchain 
 
 An external price-data request may fail certificate verification. This can affect displayed market prices without necessarily preventing blockchain transactions. Do not disable certificate verification as a workaround. Check the application update and certificate configuration through official support resources.
 
-### 7.17 Privacy and security considerations
+### 7.18 Privacy and security considerations
 
 BasicSwap can reduce reliance on centralized exchanges, but it does not guarantee anonymity. Litecoin transactions are publicly visible. Centralized exchanges keep records, and external wallet servers and messaging relays may observe network metadata. Securely back up wallet keys and recovery phrases, and never share them. Follow applicable cryptocurrency laws and regulations.
 
-### 7.18 Practical experiment results
+### 7.19 Practical experiment results
 
 The experiment reported that the BasicSwap local server ran, Nostr messaging was active, offers were discovered, the Litecoin wallet synchronized, a Litecoin deposit was confirmed in BasicSwap, and a Litecoin withdrawal was broadcast. Binance detected the return deposit and showed it as processing. The experiment also reported Monero blockchain synchronization, while complete network synchronization was not verified.
 
-In that earlier wallet experiment, an LTC-to-XMR atomic swap was **not tested**. Later observations, recorded in sections 7.12 to 7.15, followed unanswered bids on existing offers, an LTC-to-XMR offer that was auto-accepted, and the lock, claim, and Monero confirmation stages of that swap. The final Monero sweep, the swap costs, and the refund path after a lock timeout were not recorded as completed results.
+In that earlier wallet experiment, an LTC-to-XMR atomic swap was **not tested**. Later observations, recorded in sections 7.12 to 7.15, followed unanswered bids on existing offers, an LTC-to-XMR offer that was auto-accepted, and the full lifecycle of that swap: the locks, the claim, the 10 Monero confirmations, and the automatic sweep of about 0.01547 XMR into the local wallet. The swap costs and the refund path after a lock timeout were not recorded as completed results.
 
-### 7.19 Conclusion
+### 7.20 Conclusion
 
-The experiment demonstrated that the local BasicSwap wallet received, held, and sent Litecoin, and that an activated messaging network discovered offers. The return deposit had only been detected and was still processing in the recorded result. Later observations added practical experience of both routes to a Litecoin-to-Monero swap: bidding on existing offers, and posting an offer that automated counterparties bid on. They also showed the automatic lock, claim, and confirmation stages of an accepted swap. The final Monero sweep, the total costs, and recovery through a refund after the lock timeout were not recorded as completed results and remain to be verified. Atomic swaps can still be delayed, interrupted, or affected by fees and counterparty behavior, so these observations are not guarantees.
+The experiment demonstrated that the local BasicSwap wallet received, held, and sent Litecoin, and that an activated messaging network discovered offers. The return deposit had only been detected and was still processing in the recorded result. Later observations added practical experience of both routes to a Litecoin-to-Monero swap: bidding on existing offers, and posting an offer that automated counterparties bid on. They also showed a complete Litecoin-to-Monero atomic swap from start to finish: bidding, offering, the locks, the 10 Monero confirmations, and the automatic sweep into the local wallet. The total costs and recovery through a refund after the lock timeout were not recorded as completed results and remain to be verified. Atomic swaps can still be delayed, interrupted, or affected by fees and counterparty behavior, so these observations are not guarantees.
 
 <a id="offline-nandi"></a>
 

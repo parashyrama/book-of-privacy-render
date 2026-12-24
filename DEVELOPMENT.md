@@ -14,7 +14,7 @@ This workspace contains a Markdown manuscript and a standalone HTML reading page
 
 Chapter 6 documents an experimental BasicSwap 0.19.5 installation on Windows 10. It identifies the setup as version-specific, notes that native Windows use was discouraged by the project developers, and distinguishes reported results from unverified trading, synchronization, and long-term stability.
 
-Chapter 7 documents a Litecoin wallet deposit and withdrawal experiment. It reports the return exchange deposit as detected and processing, and says that earlier wallet experiment did not test an LTC-to-XMR atomic swap. Sections 7.12 to 7.15 add later observations of bidding, posting an offer, and the lock, claim, and confirmation stages of an LTC-to-XMR swap, while noting that the final sweep, costs, and refund path were not recorded as completed results. The HTML reader has matching English and Bangla chapter content.
+Chapter 7 documents a Litecoin wallet deposit and withdrawal experiment. It reports the return exchange deposit as detected and processing, and says that earlier wallet experiment did not test an LTC-to-XMR atomic swap. Sections 7.12 to 7.15 add later observations of bidding, posting an offer, and a complete LTC-to-XMR swap lifecycle, including the locks, the 10 Monero confirmations, and the automatic sweep, while noting that the costs and refund path were not recorded as completed results. Section 7.16 explains, in simple terms, how market makers can earn from atomic swaps and the limits and risks involved. The HTML reader has matching English and Bangla chapter content.
 
 ## Chapter 8 and payment demo
 
