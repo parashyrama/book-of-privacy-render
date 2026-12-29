@@ -50,19 +50,17 @@ Binance knows your verified identity, and some transactions may reveal your lega
 
 ## Public Visibility and Hidden Identity
 
-You might recognize a page by its writing before you see its name. You could follow it for years and still have no idea who runs it.
+Imagine a writer who regularly publishes essays under a consistent pen name. Over time, readers recognize the writer’s voice, ideas and style. They share the essays, discuss them and look forward to new ones, without necessarily knowing the writer’s real name or private life.
 
-### Who is behind the page?
+### A public identity is not a personal identity
 
-Visit <a href="https://www.facebook.com/profile.php?id=61597719991330" target="_blank" rel="noopener noreferrer"><strong>Bhumi Konna Srabonti</strong></a> on Facebook. Read the public About section and posts published by the page itself.
+Anonymous publication need not establish a continuing public identity. Pseudonymity, on the other hand, allows work published under a consistent name to become recognizable without necessarily revealing who the author is in everyday life. Readers can judge the ideas and the quality of the work without needing the author’s private information.
 
-1. Has anyone publicly identified themselves as the owner? A signature on a post may tell you who wrote it. Does it also establish ownership?
-2. Which statement supports your answer? Explain what it tells you and what remains uncertain.
-3. Does the owner appear anonymous, pseudonymous or openly identified? If the evidence is insufficient, say so.
+A pen name alone, however, does not guarantee anonymity. Information an author makes public or links between accounts may reveal their identity.
 
-### Share your findings
+### Consider the reader’s perspective
 
-Send me your conclusion privately on Binance Chat. Include a link to the public statement if you found one and explain how you assessed it. Leave out personal details and guesses. In class, we’ll compare how we weighed the evidence.
+What can you learn from the published work? What remains unknown? Distinguish knowledge from assumptions and respect the author’s decision to keep personal information private.
 
 **Thousands of people can recognize your work without knowing your real name.**
 
