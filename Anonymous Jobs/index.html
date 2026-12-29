@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-mode="static">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anonymous Jobs · Pilot board</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="board.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><nav><b class="brand"><i>◩</i> Anonymous Jobs</b><button id="refresh">Refresh</button><button id="post">＋ Post a job</button></nav></header>
+<main>
+<section class="hero">
+<div><small>FIELD TEST &nbsp; / &nbsp; 01</small><h1>Work under<br>your alias.</h1><p>Find a brief, deliver the work, build a reputation.</p></div>
+<aside><small id="mode">PILOT PROFILE</small><label id="switch">Preview as <select id="actor"><option>Finch</option><option>Cedar</option><option>Lumen</option></select></label><strong id="identity"></strong><p id="funds"></p><button id="profile">View my profile ↗</button></aside>
+</section>
+<p class="notice">Simulation only · No real wallet, funds or live offers. Use fictional details throughout.</p>
+<section class="tools"><h2>Job board</h2><input id="search" type="search" placeholder="Search briefs" aria-label="Search briefs"><select id="filter" aria-label="Filter jobs"><option>All jobs</option><option>Open</option><option>My jobs</option><option>Paid</option></select></section>
+<div id="status" role="status"></div>
+<section id="list"></section>
+<footer>Anonymous Jobs &nbsp; / &nbsp; Chapter 09 pilot</footer>
+</main>
+<dialog><button id="close" aria-label="Close">×</button><div id="panel"></div></dialog>
+</body></html>

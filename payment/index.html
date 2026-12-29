@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Payment System</title>
+  <link rel="stylesheet" href="payment.css">
+  <script defer src="payment.js"></script>
+  <script defer src="demo.js"></script>
+</head>
+<body data-demo>
+  <main>
+    <p class="label">Privacy Payment System</p>
+    <h1>Try a Monero payment</h1>
+    <p id="summary">Simulate a payment, save the demo key and try signing back in. No wallet or funds needed.</p>
+    <div class="actions">
+      <button class="primary" id="buy">Create test invoice</button>
+      <button id="verify">Verify demo key</button>
+      <button id="saveAgain" hidden>Recover key</button>
+      <button id="endDemo" hidden>Sign out</button>
+    </div>
+    <p id="result" role="status"></p>
+    <hr>
+    <h2>Support development</h2>
+    <p>Donate Monero to fund further development. This is a real mainnet address. Donations never unlock access.</p>
+    <img src="donate.svg" alt="Monero donation QR" width="220" style="margin:auto;max-width:100%">
+    <label for="donation">XMR donation address</label>
+    <textarea id="donation" readonly rows="5" spellcheck="false">8B2qjWAanoGXoLjF8RQ1k57iEAEt1Je9qN5gnxT13AUL4ojqNY5dSzvTnbzzZWJWQCczGrU6PTHGofEpeXYDBsBs8LYDW2Z</textarea>
+    <button id="copyDonation">Copy donation address</button>
+    <p><a href="https://github.com/parashyrama/Privacy-Payment-System#run-locally">Run the live checkout locally</a></p>
+  </main>
+  <dialog id="access" aria-labelledby="heading">
+    <button id="closeAccess" aria-label="Close">×</button>
+    <p class="label">Simulation only | Use demo keys only</p>
+    <h2 id="heading" tabindex="-1"></h2>
+    <div id="panel"></div>
+    <div id="notice" role="status"></div>
+  </dialog>
+</body>
+</html>

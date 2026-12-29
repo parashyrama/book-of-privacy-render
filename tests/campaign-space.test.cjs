@@ -112,7 +112,7 @@ test('Copy post writes the visible Bengali text with its paragraph breaks', asyn
   let copied;
   const { message } = await clickCopy({ clipboard: { writeText(text) { copied = text; } } });
   assert.equal(copied, post);
-  assert.ok(copied.includes('পাঠচক্রে আমন্ত্রণ') && copied.includes('\n\n'));
+  assert.ok(copied.includes('পাঠচক্রের সংগঠক হোন।') && copied.includes('\n\n'));
   assert.equal(message, 'Post copied.');
 });
 

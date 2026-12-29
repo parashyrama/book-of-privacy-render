@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: anonymous-jobs
+    runtime: node
+    buildCommand: node --version
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: SHARED
+        value: "1"
